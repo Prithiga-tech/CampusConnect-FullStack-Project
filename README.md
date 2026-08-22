@@ -484,7 +484,7 @@ Possible future improvements include:
 
 ## Academic Project
 
-This project was developed as part of a Full Stack Web Development / College Project to demonstrate practical knowledge of:
+This project was developed as part of a Full Stack Web Development to demonstrate practical knowledge of:
 
 * Frontend development
 * Backend development
