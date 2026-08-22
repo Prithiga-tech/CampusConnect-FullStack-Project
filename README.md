@@ -1,65 +1,544 @@
-# CampusConnect — Student Marketplace & Lost & Found Management System
+# 🎓 CampusConnect — Student Marketplace & Lost & Found Management System
 
-A full-stack student platform built with HTML, CSS, JavaScript, PHP, and MySQL.
+> **A centralized digital platform designed to connect students through a secure marketplace, rental hub, and lost & found management system.**
 
-## Features
-- Home, Registration, Login, Dashboard, Marketplace, Rental Hub, Lost & Found, Profile, Contact, and **Admin Panel** pages
-- Secure PHP backend: password hashing (bcrypt), PDO prepared statements, session-based auth, CRUD APIs, role-based admin checks
-- MySQL schema for users (with `is_admin`/`status`), marketplace items, rental items & bookings, lost & found reports, and contact messages
-- Responsive, animated UI: glassmorphism, gradients, scroll reveals, dark mode, toasts, skeleton loaders, ripple buttons
+CampusConnect is a full-stack web application developed as a college project to provide students with a single platform for **buying and selling items, renting resources, reporting lost and found items, managing profiles, and communicating with administrators**.
 
-### Admin Panel (`admin.html`)
-- **Overview** — live counts (users, listings, rentals, open reports, messages) plus recent sign-ups and recent messages
-- **Users** — search, suspend/reactivate accounts, promote/demote admins, delete users
-- **Marketplace / Rental Hub / Lost & Found** — view and remove any listing or report site-wide (moderation)
-- **Messages** — view contact form submissions, mark as read, delete
-- Access is gated server-side by `require_admin()` in every `php/api/admin/*.php` endpoint — visiting `admin.html` without an admin session shows an access-denied screen, not the data
-- Logging in with an admin account (`is_admin = 1`) redirects straight to `admin.html`; a shield icon also appears in the student dashboard nav/sidebar for admin accounts
+The system combines a responsive frontend with a PHP backend and MySQL database, providing secure authentication, role-based access control, CRUD operations, and an administrator dashboard.
 
-## Project Structure
+---
+
+## 📌 Project Overview
+
+Students often rely on informal groups and social media platforms to buy, sell, rent, or report lost items within their campus community. This can make information difficult to organize and manage.
+
+**CampusConnect** addresses this problem by providing a centralized platform where students can:
+
+* 🛒 Buy and sell items
+* 🏠 List and request rental items
+* 🔎 Report and search for lost & found items
+* 👤 Manage their profiles
+* 📩 Contact administrators
+* 🔐 Securely register and log in
+* 🛡️ Allow administrators to moderate platform activity
+
+---
+
+## ✨ Key Features
+
+### 👨‍🎓 Student Features
+
+* Student registration and login
+* Secure password hashing using bcrypt
+* Session-based authentication
+* Personalized dashboard
+* Marketplace for buying and selling
+* Rental Hub for rental listings and bookings
+* Lost & Found reporting system
+* User profile management
+* Contact form and FAQs
+* Wishlist and cart-style interactions
+* Dark mode
+* Responsive design
+* Toast notifications
+* Loading skeletons
+* Scroll reveal animations
+* Ripple button effects
+
+---
+
+### 🛍️ Marketplace
+
+Students can:
+
+* Create marketplace listings
+* View available products
+* Browse items
+* Manage their listings
+* Remove their own listings
+* Interact with marketplace items
+
+---
+
+### 🏠 Rental Hub
+
+The Rental Hub allows students to:
+
+* Create rental listings
+* Browse available rental resources
+* View rental information
+* Manage rental listings
+* Handle rental bookings
+
+---
+
+### 🔎 Lost & Found
+
+Students can:
+
+* Report lost items
+* Report found items
+* Browse existing reports
+* Search for relevant items
+* Manage their submitted reports
+
+---
+
+# 🛡️ Admin Panel
+
+CampusConnect includes a dedicated administrator dashboard for managing the entire platform.
+
+### 📊 Dashboard Overview
+
+The admin dashboard provides:
+
+* Total registered users
+* Total marketplace listings
+* Total rental listings
+* Open lost & found reports
+* Contact messages
+* Recent registrations
+* Recent messages
+
+### 👥 User Management
+
+Administrators can:
+
+* Search users
+* View user information
+* Suspend accounts
+* Reactivate accounts
+* Promote users to administrators
+* Demote administrators
+* Delete user accounts
+
+### 🛒 Content Moderation
+
+Administrators can manage:
+
+* Marketplace listings
+* Rental listings
+* Lost & Found reports
+
+Administrators can remove inappropriate or unwanted content from the platform.
+
+### 📩 Message Management
+
+Administrators can:
+
+* View contact form submissions
+* Mark messages as read
+* Delete messages
+
+### 🔐 Admin Security
+
+Admin API endpoints are protected using server-side role verification.
+
+Access to administrator functionality requires an authenticated admin session with:
+
+```text
+is_admin = 1
 ```
-campusconnect/
-├── index.html            Home page
-├── register.html         Student registration
-├── login.html             Login
-├── dashboard.html         Student dashboard
-├── marketplace.html       Buy/sell marketplace
-├── rental.html            Rental hub
-├── lostfound.html         Lost & found board
-├── profile.html           User profile
-├── contact.html           Contact + FAQs
-├── admin.html             Admin dashboard (overview, users, moderation, messages)
-├── css/style.css          Shared design system
-├── js/main.js             Shared UI behavior (nav, dark mode, toasts, reveals...)
-├── js/marketplace.js      Marketplace page logic
-├── js/rental.js           Rental hub page logic
-├── js/lostfound.js        Lost & found page logic
-├── js/admin.js            Admin dashboard logic
-├── php/config.php         DB connection + session/helpers (incl. require_admin)
-├── php/api/*.php          register, login, logout, marketplace, rental, lostfound, profile, contact
-├── php/api/admin/*.php    stats, users, messages (admin-only endpoints)
-└── database/schema.sql    MySQL schema + seed data (incl. 1 admin account)
+
+The `require_admin()` function is used to protect administrator API endpoints.
+
+---
+
+# 🧰 Technology Stack
+
+| Category           | Technologies                |
+| ------------------ | --------------------------- |
+| Frontend           | HTML5, CSS3, JavaScript     |
+| Backend            | PHP                         |
+| Database           | MySQL                       |
+| Database Access    | PDO                         |
+| Authentication     | PHP Sessions                |
+| Password Security  | bcrypt                      |
+| API                | PHP REST-style JSON APIs    |
+| Development Server | XAMPP / PHP Built-in Server |
+| Version Control    | Git & GitHub                |
+| Editor             | Visual Studio Code          |
+
+---
+
+# 🏗️ System Architecture
+
+```text
+┌─────────────────────────────┐
+│        Student / Admin      │
+└──────────────┬──────────────┘
+               │
+               ▼
+┌─────────────────────────────┐
+│      HTML / CSS / JS        │
+│        Frontend UI          │
+└──────────────┬──────────────┘
+               │
+               ▼
+┌─────────────────────────────┐
+│       PHP API Layer         │
+│ Authentication & CRUD APIs  │
+└──────────────┬──────────────┘
+               │
+               ▼
+┌─────────────────────────────┐
+│        MySQL Database       │
+│ Users / Listings / Reports  │
+│ Rentals / Messages / etc.   │
+└─────────────────────────────┘
 ```
 
-## Local Setup
+---
 
-1. **Database** — Import the schema:
-   ```bash
-   mysql -u root -p < database/schema.sql
-   ```
-2. **Configure credentials** — Edit `php/config.php` with your MySQL host/user/password.
-3. **Run a PHP server** from the project root:
-   ```bash
-   php -S localhost:8000
-   ```
-4. Open `http://localhost:8000/index.html` in your browser.
+# 📁 Project Structure
 
-> The frontend pages call the PHP APIs at `/php/api/...`. Without a running PHP + MySQL backend, every page still works using built-in demo data so you can explore the UI immediately — actions like listing an item or logging in will show a friendly notice and fall back to local demo behavior.
+```text
+CampusConnect/
+│
+├── index.html
+├── register.html
+├── login.html
+├── dashboard.html
+├── marketplace.html
+├── rental.html
+├── lostfound.html
+├── profile.html
+├── contact.html
+├── admin.html
+│
+├── css/
+│   └── style.css
+│
+├── js/
+│   ├── main.js
+│   ├── marketplace.js
+│   ├── rental.js
+│   ├── lostfound.js
+│   └── admin.js
+│
+├── php/
+│   ├── config.php
+│   │
+│   └── api/
+│       ├── register.php
+│       ├── login.php
+│       ├── logout.php
+│       ├── marketplace.php
+│       ├── rental.php
+│       ├── lostfound.php
+│       ├── profile.php
+│       ├── contact.php
+│       │
+│       └── admin/
+│           ├── stats.php
+│           ├── users.php
+│           └── messages.php
+│
+├── database/
+│   └── schema.sql
+│
+└── README.md
+```
 
-## Notes for Demonstrations
-- `schema.sql` now seeds 5 student rows per table plus 1 admin account. All seeded users share the password **Password123**.
-- **Admin login:** `admin@campusconnect.edu` / `Password123` → redirects straight to `admin.html`.
-- **Student login:** e.g. `aarav.sharma@campus.edu` / `Password123` → redirects to `dashboard.html`.
-- All API endpoints return JSON and use prepared statements to prevent SQL injection.
-- Dark mode, wishlist, and cart-style interactions are stored in memory/localStorage only, per the assignment's client-side scope.
-#
+---
+
+# 🗄️ Database
+
+The application uses **MySQL** as its relational database.
+
+The database contains tables for:
+
+* Users
+* Marketplace items
+* Rental items
+* Rental bookings
+* Lost & Found reports
+* Contact messages
+
+The database schema and sample data are provided in:
+
+```text
+database/schema.sql
+```
+
+The schema also includes an administrator account for demonstration purposes.
+
+---
+
+# 🔐 Security Features
+
+CampusConnect implements several backend security practices:
+
+### Password Security
+
+Passwords are securely hashed using **bcrypt** instead of storing plain-text passwords.
+
+### Prepared Statements
+
+PDO prepared statements are used to reduce the risk of:
+
+```text
+SQL Injection
+```
+
+### Session Authentication
+
+User authentication is maintained using PHP sessions.
+
+### Role-Based Access Control
+
+Administrator functionality is restricted using server-side role checks.
+
+### Admin API Protection
+
+Administrator endpoints use:
+
+```php
+require_admin()
+```
+
+to ensure that only authorized administrators can access sensitive operations.
+
+---
+
+# ⚙️ Local Installation
+
+## Prerequisites
+
+Install the following software:
+
+* XAMPP
+* PHP
+* MySQL
+* Git
+* Visual Studio Code
+* Web browser
+
+---
+
+## 1. Clone the Repository
+
+```bash
+git clone https://github.com/YOUR-USERNAME/CampusConnect.git
+```
+
+Move into the project directory:
+
+```bash
+cd CampusConnect
+```
+
+---
+
+## 2. Place the Project in XAMPP
+
+Copy the project into:
+
+```text
+C:\xampp\htdocs\CampusConnect
+```
+
+Start **Apache** and **MySQL** from the XAMPP Control Panel.
+
+---
+
+## 3. Create the Database
+
+Open:
+
+```text
+http://localhost/phpmyadmin
+```
+
+Create a database, for example:
+
+```text
+campusconnect
+```
+
+Import:
+
+```text
+database/schema.sql
+```
+
+---
+
+## 4. Configure the Database
+
+Open:
+
+```text
+php/config.php
+```
+
+Configure the database connection according to your local XAMPP setup.
+
+Example:
+
+```php
+$host = "localhost";
+$dbname = "campusconnect";
+$username = "root";
+$password = "";
+```
+
+> **Note:** Never upload real production database passwords or secret credentials to GitHub.
+
+---
+
+## 5. Run the Application
+
+Open your browser and visit:
+
+```text
+http://localhost/CampusConnect/
+```
+
+The CampusConnect homepage should now load.
+
+---
+
+# 👤 Demo Accounts
+
+The database contains sample accounts for demonstration.
+
+### 🔐 Administrator
+
+```text
+Email: admin@campusconnect.edu
+Password: Password123
+```
+
+### 🎓 Student
+
+```text
+Email: aarav.sharma@campus.edu
+Password: Password123
+```
+
+> **Important:** These credentials are intended only for local academic demonstration. Change or remove seeded credentials before using the application in a real production environment.
+
+---
+
+# 📱 Application Modules
+
+| Module       | Description                            |
+| ------------ | -------------------------------------- |
+| Home         | Introduction and navigation            |
+| Registration | Create a student account               |
+| Login        | Secure user authentication             |
+| Dashboard    | Personalized student dashboard         |
+| Marketplace  | Buy and sell items                     |
+| Rental Hub   | Rent and manage resources              |
+| Lost & Found | Report and search lost/found items     |
+| Profile      | Manage user information                |
+| Contact      | Contact administrators                 |
+| Admin Panel  | Platform administration and moderation |
+
+---
+
+# 🎨 UI & UX
+
+CampusConnect focuses on providing a modern and responsive user experience.
+
+### UI Features
+
+* Glassmorphism design
+* Gradient-based visual elements
+* Responsive layouts
+* Dark mode
+* Smooth scrolling
+* Scroll reveal animations
+* Toast notifications
+* Skeleton loading states
+* Ripple button interactions
+* Mobile-friendly navigation
+
+---
+
+# 🧪 Testing
+
+The application can be tested locally using:
+
+### Functional Testing
+
+* Registration
+* Login/logout
+* Marketplace CRUD operations
+* Rental operations
+* Lost & Found operations
+* Profile management
+* Contact form
+* Admin operations
+
+### Security Testing
+
+* Authentication checks
+* Admin authorization
+* Session validation
+* SQL injection prevention
+* Password hashing validation
+
+---
+
+# 🚀 Future Enhancements
+
+Possible future improvements include:
+
+* 📱 Progressive Web App (PWA) support
+* 🔔 Real-time notifications
+* 💬 Student-to-student messaging
+* 📧 Email notifications
+* 🖼️ Image upload and cloud storage
+* ⭐ Ratings and reviews
+* 🔍 Advanced search and filtering
+* 📍 Campus-based location tracking
+* 📊 Advanced analytics dashboard
+* ☁️ Cloud deployment
+* 🔑 Two-factor authentication
+
+---
+
+# 🎓 Academic Project
+
+This project was developed as part of a **Full Stack Web Development / College Project** to demonstrate practical knowledge of:
+
+* Frontend development
+* Backend development
+* Database management
+* Authentication and authorization
+* REST-style APIs
+* CRUD operations
+* Web security
+* Responsive UI/UX design
+* Git and GitHub
+
+---
+
+# 👨‍💻 Project Team
+
+**Developed by:**
+`Prithiga-tech
+
+**Course:**
+`Full stack development
+
+**Academic Year:**
+`2025–2026`
+
+---
+
+# 📄 License
+
+This project is developed for **educational and academic purposes**.
+
+You are welcome to study and modify the project for learning purposes.
+
+---
+
+## ⭐ Acknowledgement
+
+This project helped us gain practical experience in designing, developing, testing, and documenting a full-stack web application using modern web technologies.
+
+**Thank you for visiting CampusConnect! 🎓**
