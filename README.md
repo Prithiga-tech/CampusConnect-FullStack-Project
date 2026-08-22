@@ -1,32 +1,33 @@
-# 🎓 CampusConnect — Student Marketplace & Lost & Found Management System
+# CampusConnect — Student Marketplace & Lost & Found Management System
 
-> **A centralized digital platform designed to connect students through a secure marketplace, rental hub, and lost & found management system.**
+> A centralized digital platform designed to connect students through a secure marketplace, rental hub, and lost & found management system.
 
-CampusConnect is a full-stack web application developed as a college project to provide students with a single platform for **buying and selling items, renting resources, reporting lost and found items, managing profiles, and communicating with administrators**.
+CampusConnect is a full-stack web application developed as a college project to provide students with a single platform for buying and selling items, renting resources, reporting lost and found items, managing profiles, and communicating with administrators.
 
 The system combines a responsive frontend with a PHP backend and MySQL database, providing secure authentication, role-based access control, CRUD operations, and an administrator dashboard.
 
 ---
 
-## 📌 Project Overview
+## Project Overview
 
 Students often rely on informal groups and social media platforms to buy, sell, rent, or report lost items within their campus community. This can make information difficult to organize and manage.
 
-**CampusConnect** addresses this problem by providing a centralized platform where students can:
+CampusConnect addresses this problem by providing a centralized platform where students can:
 
-* 🛒 Buy and sell items
-* 🏠 List and request rental items
-* 🔎 Report and search for lost & found items
-* 👤 Manage their profiles
-* 📩 Contact administrators
-* 🔐 Securely register and log in
-* 🛡️ Allow administrators to moderate platform activity
+* Buy and sell items
+* List and request rental items
+* Report and search for lost and found items
+* Manage their profiles
+* Contact administrators
+* Securely register and log in
+* Access services through a personalized dashboard
+* Allow administrators to moderate platform activity
 
 ---
 
-## ✨ Key Features
+## Key Features
 
-### 👨‍🎓 Student Features
+### Student Features
 
 * Student registration and login
 * Secure password hashing using bcrypt
@@ -45,9 +46,7 @@ Students often rely on informal groups and social media platforms to buy, sell, 
 * Scroll reveal animations
 * Ripple button effects
 
----
-
-### 🛍️ Marketplace
+### Marketplace
 
 Students can:
 
@@ -58,9 +57,7 @@ Students can:
 * Remove their own listings
 * Interact with marketplace items
 
----
-
-### 🏠 Rental Hub
+### Rental Hub
 
 The Rental Hub allows students to:
 
@@ -70,9 +67,7 @@ The Rental Hub allows students to:
 * Manage rental listings
 * Handle rental bookings
 
----
-
-### 🔎 Lost & Found
+### Lost & Found
 
 Students can:
 
@@ -84,11 +79,11 @@ Students can:
 
 ---
 
-# 🛡️ Admin Panel
+## Admin Panel
 
 CampusConnect includes a dedicated administrator dashboard for managing the entire platform.
 
-### 📊 Dashboard Overview
+### Dashboard Overview
 
 The admin dashboard provides:
 
@@ -100,7 +95,7 @@ The admin dashboard provides:
 * Recent registrations
 * Recent messages
 
-### 👥 User Management
+### User Management
 
 Administrators can:
 
@@ -112,7 +107,7 @@ Administrators can:
 * Demote administrators
 * Delete user accounts
 
-### 🛒 Content Moderation
+### Content Moderation
 
 Administrators can manage:
 
@@ -122,7 +117,7 @@ Administrators can manage:
 
 Administrators can remove inappropriate or unwanted content from the platform.
 
-### 📩 Message Management
+### Message Management
 
 Administrators can:
 
@@ -130,7 +125,7 @@ Administrators can:
 * Mark messages as read
 * Delete messages
 
-### 🔐 Admin Security
+### Admin Security
 
 Admin API endpoints are protected using server-side role verification.
 
@@ -144,7 +139,7 @@ The `require_admin()` function is used to protect administrator API endpoints.
 
 ---
 
-# 🧰 Technology Stack
+## Technology Stack
 
 | Category           | Technologies                |
 | ------------------ | --------------------------- |
@@ -157,27 +152,27 @@ The `require_admin()` function is used to protect administrator API endpoints.
 | API                | PHP REST-style JSON APIs    |
 | Development Server | XAMPP / PHP Built-in Server |
 | Version Control    | Git & GitHub                |
-| Editor             | Visual Studio Code          |
+| IDE                | Visual Studio Code          |
 
 ---
 
-# 🏗️ System Architecture
+## System Architecture
 
 ```text
 ┌─────────────────────────────┐
-│        Student / Admin      │
+│       Student / Admin       │
 └──────────────┬──────────────┘
                │
                ▼
 ┌─────────────────────────────┐
-│      HTML / CSS / JS        │
-│        Frontend UI          │
+│        HTML / CSS / JS      │
+│          Frontend UI        │
 └──────────────┬──────────────┘
                │
                ▼
 ┌─────────────────────────────┐
-│       PHP API Layer         │
-│ Authentication & CRUD APIs  │
+│         PHP API Layer       │
+│   Authentication & CRUD APIs│
 └──────────────┬──────────────┘
                │
                ▼
@@ -190,7 +185,7 @@ The `require_admin()` function is used to protect administrator API endpoints.
 
 ---
 
-# 📁 Project Structure
+## Project Structure
 
 ```text
 CampusConnect/
@@ -242,9 +237,9 @@ CampusConnect/
 
 ---
 
-# 🗄️ Database
+## Database
 
-The application uses **MySQL** as its relational database.
+The application uses MySQL as its relational database.
 
 The database contains tables for:
 
@@ -261,25 +256,21 @@ The database schema and sample data are provided in:
 database/schema.sql
 ```
 
-The schema also includes an administrator account for demonstration purposes.
+The schema also includes an administrator account and sample student accounts for local demonstration.
 
 ---
 
-# 🔐 Security Features
+## Security Features
 
-CampusConnect implements several backend security practices:
+CampusConnect implements several backend security practices.
 
 ### Password Security
 
-Passwords are securely hashed using **bcrypt** instead of storing plain-text passwords.
+Passwords are securely hashed using bcrypt instead of being stored as plain text.
 
 ### Prepared Statements
 
-PDO prepared statements are used to reduce the risk of:
-
-```text
-SQL Injection
-```
+PDO prepared statements are used to reduce the risk of SQL injection.
 
 ### Session Authentication
 
@@ -301,9 +292,9 @@ to ensure that only authorized administrators can access sensitive operations.
 
 ---
 
-# ⚙️ Local Installation
+## Local Installation
 
-## Prerequisites
+### Prerequisites
 
 Install the following software:
 
@@ -314,9 +305,7 @@ Install the following software:
 * Visual Studio Code
 * Web browser
 
----
-
-## 1. Clone the Repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/YOUR-USERNAME/CampusConnect.git
@@ -328,9 +317,7 @@ Move into the project directory:
 cd CampusConnect
 ```
 
----
-
-## 2. Place the Project in XAMPP
+### 2. Place the Project in XAMPP
 
 Copy the project into:
 
@@ -338,11 +325,9 @@ Copy the project into:
 C:\xampp\htdocs\CampusConnect
 ```
 
-Start **Apache** and **MySQL** from the XAMPP Control Panel.
+Start Apache and MySQL from the XAMPP Control Panel.
 
----
-
-## 3. Create the Database
+### 3. Create the Database
 
 Open:
 
@@ -350,21 +335,19 @@ Open:
 http://localhost/phpmyadmin
 ```
 
-Create a database, for example:
+Create a database named:
 
 ```text
 campusconnect
 ```
 
-Import:
+Import the following file:
 
 ```text
 database/schema.sql
 ```
 
----
-
-## 4. Configure the Database
+### 4. Configure the Database
 
 Open:
 
@@ -383,11 +366,9 @@ $username = "root";
 $password = "";
 ```
 
-> **Note:** Never upload real production database passwords or secret credentials to GitHub.
+> Never upload real production database passwords, API keys, or other sensitive credentials to GitHub.
 
----
-
-## 5. Run the Application
+### 5. Run the Application
 
 Open your browser and visit:
 
@@ -399,29 +380,29 @@ The CampusConnect homepage should now load.
 
 ---
 
-# 👤 Demo Accounts
+## Demo Accounts
 
-The database contains sample accounts for demonstration.
+The database contains sample accounts for local demonstration.
 
-### 🔐 Administrator
+### Administrator Account
 
 ```text
 Email: admin@campusconnect.edu
 Password: Password123
 ```
 
-### 🎓 Student
+### Student Account
 
 ```text
 Email: aarav.sharma@campus.edu
 Password: Password123
 ```
 
-> **Important:** These credentials are intended only for local academic demonstration. Change or remove seeded credentials before using the application in a real production environment.
+> These credentials are intended only for local academic demonstration. Change or remove seeded credentials before using the application in a production environment.
 
 ---
 
-# 📱 Application Modules
+## Application Modules
 
 | Module       | Description                            |
 | ------------ | -------------------------------------- |
@@ -438,9 +419,9 @@ Password: Password123
 
 ---
 
-# 🎨 UI & UX
+## UI and UX
 
-CampusConnect focuses on providing a modern and responsive user experience.
+CampusConnect focuses on providing a modern, responsive, and user-friendly interface.
 
 ### UI Features
 
@@ -457,14 +438,14 @@ CampusConnect focuses on providing a modern and responsive user experience.
 
 ---
 
-# 🧪 Testing
+## Testing
 
-The application can be tested locally using:
+The application can be tested locally using the following areas.
 
 ### Functional Testing
 
 * Registration
-* Login/logout
+* Login and logout
 * Marketplace CRUD operations
 * Rental operations
 * Lost & Found operations
@@ -479,30 +460,31 @@ The application can be tested locally using:
 * Session validation
 * SQL injection prevention
 * Password hashing validation
+* Unauthorized API access prevention
 
 ---
 
-# 🚀 Future Enhancements
+## Future Enhancements
 
 Possible future improvements include:
 
-* 📱 Progressive Web App (PWA) support
-* 🔔 Real-time notifications
-* 💬 Student-to-student messaging
-* 📧 Email notifications
-* 🖼️ Image upload and cloud storage
-* ⭐ Ratings and reviews
-* 🔍 Advanced search and filtering
-* 📍 Campus-based location tracking
-* 📊 Advanced analytics dashboard
-* ☁️ Cloud deployment
-* 🔑 Two-factor authentication
+* Progressive Web App (PWA) support
+* Real-time notifications
+* Student-to-student messaging
+* Email notifications
+* Image upload and cloud storage
+* Ratings and reviews
+* Advanced search and filtering
+* Campus-based location support
+* Advanced analytics dashboard
+* Cloud deployment
+* Two-factor authentication
 
 ---
 
-# 🎓 Academic Project
+## Academic Project
 
-This project was developed as part of a **Full Stack Web Development / College Project** to demonstrate practical knowledge of:
+This project was developed as part of a Full Stack Web Development / College Project to demonstrate practical knowledge of:
 
 * Frontend development
 * Backend development
@@ -516,29 +498,40 @@ This project was developed as part of a **Full Stack Web Development / College P
 
 ---
 
-# 👨‍💻 Project Team
+## Project Information
 
-**Developed by:**
-`Prithiga-tech
+**Project Name:** CampusConnect — Student Marketplace & Lost & Found Management System
 
-**Course:**
-`Full stack development
+**Project Type:** Full Stack Web Application
 
-**Academic Year:**
-`2025–2026`
+**Domain:** Web Application Development
+
+**Frontend:** HTML, CSS, JavaScript
+
+**Backend:** PHP
+
+**Database:** MySQL
+
+**Development Environment:** XAMPP
+
+**Version Control:** Git and GitHub
+
+**Developed By:** Prithiga-tech
+
+**Course:** Full stack development
+
+**Academic Year:** 2025–2026
 
 ---
 
-# 📄 License
+## License
 
-This project is developed for **educational and academic purposes**.
+This project is developed for educational and academic purposes.
 
 You are welcome to study and modify the project for learning purposes.
 
 ---
 
-## ⭐ Acknowledgement
+## Acknowledgement
 
-This project helped us gain practical experience in designing, developing, testing, and documenting a full-stack web application using modern web technologies.
-
-**Thank you for visiting CampusConnect! 🎓**
+This project provided practical experience in designing, developing, testing, and documenting a full-stack web application using frontend technologies, PHP, MySQL, authentication mechanisms, database management, and Git-based version control.
