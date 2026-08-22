@@ -25,6 +25,12 @@ CampusConnect addresses this problem by providing a centralized platform where s
 
 ---
 
+## Screenshots
+
+<img width="1892" height="911" alt="image" src="https://github.com/user-attachments/assets/e2189ce3-5998-441c-9259-28b9aa188f64" />
+
+<img width="1883" height="905" alt="image" src="https://github.com/user-attachments/assets/5d60a4c4-6972-4892-b75d-6c2e55ed0178" />
+
 ## Key Features
 
 ### Student Features
