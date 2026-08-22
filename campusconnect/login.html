@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Log In — CampusConnect</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+<div id="loading-screen"><div class="loader-logo"><i class="fa-solid fa-graduation-cap"></i> CampusConnect</div><div class="loader-ring"></div></div>
+<div id="scroll-progress"></div>
+
+<nav class="navbar">
+  <div class="container nav-inner">
+    <a href="index.html" class="brand"><span class="brand-mark"><i class="fa-solid fa-graduation-cap"></i></span>CampusConnect</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="marketplace.html">Marketplace</a></li>
+      <li><a href="rental.html">Rental Hub</a></li>
+      <li><a href="lostfound.html">Lost &amp; Found</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="icon-btn dark-toggle" aria-label="Toggle dark mode"><i class="fa-solid fa-moon"></i></button>
+      <a href="register.html" class="btn btn-primary btn-sm ripple">Sign Up</a>
+      <button class="nav-toggle icon-btn"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+</nav>
+
+<section class="auth-wrap">
+  <div class="auth-card reveal-scale in">
+    <div class="auth-head">
+      <h1>Welcome back</h1>
+      <p>Log in to manage your listings, rentals, and lost &amp; found reports.</p>
+    </div>
+
+    <form id="loginForm" novalidate>
+      <div class="field" id="f-email">
+        <label for="email">Email</label>
+        <div class="input-wrap">
+          <i class="fa-solid fa-envelope input-icon"></i>
+          <input type="email" id="email" name="email" placeholder="you@campus.edu" autocomplete="email">
+        </div>
+        <div class="field-error">Please enter a valid email address.</div>
+      </div>
+
+      <div class="field" id="f-password">
+        <label for="password">Password</label>
+        <div class="input-wrap">
+          <i class="fa-solid fa-lock input-icon"></i>
+          <input type="password" id="password" name="password" placeholder="Your password" autocomplete="current-password">
+          <i class="fa-solid fa-eye toggle-pass" data-target="password"></i>
+        </div>
+        <div class="field-error">Please enter your password.</div>
+      </div>
+
+      <div class="form-row-between">
+        <label class="checkbox-row"><input type="checkbox" id="remember"> Remember me</label>
+        <a href="#" style="color:var(--primary-dark); font-weight:600" id="forgotLink">Forgot password?</a>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block ripple" id="loginBtn">
+        <i class="fa-solid fa-right-to-bracket"></i> Log In
+      </button>
+    </form>
+
+    <div class="auth-foot">Don't have an account? <a href="register.html">Register free</a></div>
+  </div>
+</section>
+
+<div class="modal-overlay" id="forgotModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>Reset your password</h3>
+      <button class="modal-close" onclick="closeModal('forgotModal')"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <p class="text-muted" style="margin-bottom:18px">Enter your campus email and we'll send you a reset link.</p>
+    <div class="field">
+      <div class="input-wrap">
+        <i class="fa-solid fa-envelope input-icon"></i>
+        <input type="email" id="resetEmail" placeholder="you@campus.edu">
+      </div>
+    </div>
+    <button class="btn btn-primary btn-block ripple" id="resetBtn"><i class="fa-solid fa-paper-plane"></i> Send Reset Link</button>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+<script>
+document.querySelectorAll('.toggle-pass').forEach(icon => {
+  icon.addEventListener('click', () => {
+    const input = document.getElementById(icon.dataset.target);
+    const show = input.type === 'password';
+    input.type = show ? 'text' : 'password';
+    icon.className = show ? 'fa-solid fa-eye-slash toggle-pass' : 'fa-solid fa-eye toggle-pass';
+    icon.dataset.target = input.id;
+  });
+});
+
+document.getElementById('forgotLink').addEventListener('click', (e) => { e.preventDefault(); openModal('forgotModal'); });
+document.getElementById('resetBtn').addEventListener('click', () => {
+  const email = document.getElementById('resetEmail').value.trim();
+  if (!isValidEmail(email)) { showToast('Please enter a valid email address.', 'error'); return; }
+  closeModal('forgotModal');
+  showToast('If that email exists, a reset link is on its way.', 'success');
+});
+
+const form = document.getElementById('loginForm');
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const email = document.getElementById('email').value.trim();
+  const password = document.getElementById('password').value;
+  const remember = document.getElementById('remember').checked;
+
+  let valid = true;
+  setFieldState(document.getElementById('f-email'), isValidEmail(email));
+  if (!isValidEmail(email)) valid = false;
+  setFieldState(document.getElementById('f-password'), password.length > 0);
+  if (!password) valid = false;
+  if (!valid) return;
+
+  const btn = document.getElementById('loginBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Logging in...';
+
+  const res = await apiRequest('login.php', 'POST', { email, password, remember });
+
+  btn.disabled = false;
+  btn.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i> Log In';
+
+  if (res.success) {
+    const isAdmin = !!(res.user && res.user.is_admin);
+    localStorage.setItem('cc-is-admin', isAdmin ? 'true' : 'false');
+    showToast('Login successful! Redirecting...', 'success', 1500);
+    setTimeout(() => window.location.href = isAdmin ? 'admin.html' : 'dashboard.html', 900);
+  } else {
+    showToast(res.message || 'Incorrect email or password.', 'error');
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lost &amp; Found — CampusConnect</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+<div id="loading-screen"><div class="loader-logo"><i class="fa-solid fa-graduation-cap"></i> CampusConnect</div><div class="loader-ring"></div></div>
+<div id="scroll-progress"></div>
+
+<nav class="navbar">
+  <div class="container nav-inner">
+    <a href="index.html" class="brand"><span class="brand-mark"><i class="fa-solid fa-graduation-cap"></i></span>CampusConnect</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="marketplace.html">Marketplace</a></li>
+      <li><a href="rental.html">Rental Hub</a></li>
+      <li><a href="lostfound.html" class="active">Lost &amp; Found</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="icon-btn dark-toggle" aria-label="Toggle dark mode"><i class="fa-solid fa-moon"></i></button>
+      <a href="dashboard.html" class="icon-btn" aria-label="Dashboard"><i class="fa-solid fa-gauge"></i></a>
+      <a href="profile.html" class="icon-btn" aria-label="Profile"><i class="fa-solid fa-user"></i></a>
+      <button class="nav-toggle icon-btn"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+</nav>
+
+<header class="section" style="padding-top:calc(var(--nav-h) + 40px); padding-bottom:30px">
+  <div class="container">
+    <div class="flex items-center" style="justify-content:space-between; flex-wrap:wrap; gap:16px">
+      <div>
+        <span class="eyebrow">Lost &amp; Found</span>
+        <h1 style="font-size:clamp(1.8rem,3.4vw,2.4rem)">Reunite items with their owners</h1>
+      </div>
+      <div class="flex gap-12">
+        <button class="btn btn-outline ripple" onclick="openReportModal('Lost')"><i class="fa-solid fa-circle-question"></i> Report Lost</button>
+        <button class="btn btn-primary ripple" onclick="openReportModal('Found')"><i class="fa-solid fa-hand-holding"></i> Report Found</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="container" style="padding-bottom:90px">
+  <div class="tabs">
+    <button class="tab-btn active" data-type="All">All Reports</button>
+    <button class="tab-btn" data-type="Lost">Lost Items</button>
+    <button class="tab-btn" data-type="Found">Found Items</button>
+  </div>
+
+  <div class="toolbar">
+    <div class="search-bar" style="flex:1; min-width:240px">
+      <i class="fa-solid fa-magnifying-glass text-muted"></i>
+      <input type="text" id="searchInput" placeholder="Search by item, location, or description...">
+    </div>
+    <button class="filter-chip active" data-cat="All">All</button>
+    <button class="filter-chip" data-cat="Electronics">Electronics</button>
+    <button class="filter-chip" data-cat="Accessories">Accessories</button>
+    <button class="filter-chip" data-cat="Documents">Documents</button>
+    <button class="filter-chip" data-cat="Other">Other</button>
+  </div>
+
+  <div class="item-grid" id="itemGrid"></div>
+  <div class="empty-state" id="emptyState" style="display:none">
+    <i class="fa-solid fa-box-open"></i>
+    <h3>No reports found</h3>
+    <p>Try a different search term or category.</p>
+  </div>
+</section>
+
+<div class="modal-overlay" id="detailsModal">
+  <div class="modal-box" id="detailsContent"></div>
+</div>
+
+<div class="modal-overlay" id="reportModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="reportModalTitle">Report an item</h3>
+      <button class="modal-close" onclick="closeModal('reportModal')"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <form id="reportForm">
+      <input type="hidden" id="lf-type" value="Lost">
+      <div class="field"><label>Item Title</label><div class="input-wrap"><i class="fa-solid fa-tag input-icon"></i><input type="text" id="lf-title" placeholder="e.g. Blue Water Bottle" required></div></div>
+      <div class="field"><label>Description</label><textarea id="lf-desc" placeholder="Color, brand, distinguishing marks..."></textarea></div>
+      <div class="grid-2">
+        <div class="field"><label>Category</label>
+          <select id="lf-category"><option>Electronics</option><option>Accessories</option><option>Documents</option><option>Other</option></select>
+        </div>
+        <div class="field"><label>Date</label><input type="date" id="lf-date"></div>
+      </div>
+      <div class="field"><label>Location</label><div class="input-wrap"><i class="fa-solid fa-location-dot input-icon"></i><input type="text" id="lf-location" placeholder="e.g. Library, 2nd floor"></div></div>
+      <div class="field"><label>Image URL <span class="text-muted">(optional)</span></label><div class="input-wrap"><i class="fa-solid fa-image input-icon"></i><input type="text" id="lf-image" placeholder="https://..."></div></div>
+      <button type="submit" class="btn btn-primary btn-block ripple"><i class="fa-solid fa-paper-plane"></i> Submit Report</button>
+    </form>
+  </div>
+</div>
+
+<button id="back-to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+<script src="js/main.js"></script>
+<script src="js/lostfound.js"></script>
+</body>
+</html>

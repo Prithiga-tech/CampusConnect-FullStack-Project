@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel — CampusConnect</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+.admin-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.admin-table th { text-align: left; padding: 12px 14px; color: var(--text-muted); font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; border-bottom: 1px solid var(--border); }
+.admin-table td { padding: 13px 14px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+.admin-table tr:last-child td { border-bottom: none; }
+.admin-table tr:hover td { background: var(--bg-alt); }
+.row-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.row-actions button { padding: 6px 12px; border-radius: 8px; font-size: .78rem; font-weight: 600; border: 1px solid var(--border); color: var(--text-muted); transition: all .2s; }
+.row-actions button:hover { border-color: var(--primary); color: var(--primary-dark); }
+.row-actions button.danger:hover { border-color: #ef4444; color: #ef4444; }
+.table-wrap { overflow-x: auto; }
+.admin-tabpanel { display: none; }
+.admin-tabpanel.active { display: block; }
+.mini-avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--grad-main); color: #fff; display: flex; align-items: center; justify-content: center; font-size: .75rem; font-weight: 700; flex-shrink: 0; }
+.name-cell { display: flex; align-items: center; gap: 10px; }
+.access-gate { min-height: 70vh; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 14px; text-align: center; padding: 40px; }
+</style>
+</head>
+<body>
+
+<div id="loading-screen"><div class="loader-logo"><i class="fa-solid fa-graduation-cap"></i> CampusConnect</div><div class="loader-ring"></div></div>
+<div id="scroll-progress"></div>
+
+<nav class="navbar">
+  <div class="container nav-inner">
+    <a href="index.html" class="brand"><span class="brand-mark"><i class="fa-solid fa-graduation-cap"></i></span>CampusConnect</a>
+    <ul class="nav-links">
+      <li><a href="dashboard.html">Student View</a></li>
+      <li><a href="marketplace.html">Marketplace</a></li>
+      <li><a href="rental.html">Rental Hub</a></li>
+      <li><a href="lostfound.html">Lost &amp; Found</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="icon-btn dark-toggle" aria-label="Toggle dark mode"><i class="fa-solid fa-moon"></i></button>
+      <span class="badge badge-blue"><i class="fa-solid fa-shield-halved"></i> Admin</span>
+      <a href="login.html" id="logoutLink" class="icon-btn" aria-label="Log out"><i class="fa-solid fa-right-from-bracket"></i></a>
+      <button class="nav-toggle icon-btn"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+</nav>
+
+<div class="access-gate container" id="accessGate" style="display:none">
+  <div class="feature-icon" style="width:64px;height:64px;font-size:1.6rem;background:#ef4444"><i class="fa-solid fa-lock"></i></div>
+  <h2>Admin access required</h2>
+  <p class="text-muted" style="max-width:420px">You need an administrator account to view this page. If you believe this is a mistake, contact the platform team.</p>
+  <a href="login.html" class="btn btn-primary ripple"><i class="fa-solid fa-right-to-bracket"></i> Log in as Admin</a>
+</div>
+
+<div class="dash-shell" id="adminShell" style="display:none">
+  <aside class="sidebar">
+    <div class="sidebar-link active" data-tab="overview"><i class="fa-solid fa-gauge"></i> Overview</div>
+    <div class="sidebar-link" data-tab="users"><i class="fa-solid fa-users"></i> Users</div>
+    <div class="sidebar-link" data-tab="marketplace"><i class="fa-solid fa-shop"></i> Marketplace</div>
+    <div class="sidebar-link" data-tab="rentals"><i class="fa-solid fa-repeat"></i> Rental Hub</div>
+    <div class="sidebar-link" data-tab="lostfound"><i class="fa-solid fa-magnifying-glass-location"></i> Lost &amp; Found</div>
+    <div class="sidebar-link" data-tab="messages"><i class="fa-solid fa-envelope"></i> Messages <span class="badge badge-red" id="msgBadge" style="display:none; margin-left:4px"></span></div>
+  </aside>
+
+  <main class="dash-main">
+
+    <section class="admin-tabpanel active" id="tab-overview">
+      <div class="welcome-banner reveal in">
+        <div>
+          <h2 style="color:#fff; margin-bottom:6px">Admin Overview</h2>
+          <p style="opacity:.92">Live snapshot of everything happening on CampusConnect.</p>
+        </div>
+        <button class="btn btn-white ripple" id="refreshBtn"><i class="fa-solid fa-arrows-rotate"></i> Refresh</button>
+      </div>
+
+      <div class="quick-grid" id="statsGrid">
+
+      </div>
+
+      <div class="grid-2">
+        <div class="dash-panel reveal">
+          <div class="dash-panel-head"><h3>Recent Sign-ups</h3></div>
+          <div id="recentUsersList"><p class="text-muted">Loading...</p></div>
+        </div>
+        <div class="dash-panel reveal">
+          <div class="dash-panel-head"><h3>Recent Messages</h3></div>
+          <div id="recentMessagesList"><p class="text-muted">Loading...</p></div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="admin-tabpanel" id="tab-users">
+      <div class="dash-panel-head" style="margin-bottom:16px">
+        <h3>All Users</h3>
+        <div class="search-bar" style="max-width:280px">
+          <i class="fa-solid fa-magnifying-glass text-muted"></i>
+          <input type="text" id="userSearch" placeholder="Search name, email, ID...">
+        </div>
+      </div>
+      <div class="dash-panel">
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead><tr><th>Student</th><th>Email</th><th>Department</th><th>Role</th><th>Status</th><th>Joined</th><th>Actions</th></tr></thead>
+            <tbody id="usersTableBody"></tbody>
+          </table>
+        </div>
+        <div class="empty-state" id="usersEmpty" style="display:none"><i class="fa-solid fa-users-slash"></i><h3>No users found</h3></div>
+      </div>
+    </section>
+
+    
+    <section class="admin-tabpanel" id="tab-marketplace">
+      <div class="dash-panel-head" style="margin-bottom:16px"><h3>Marketplace Listings</h3></div>
+      <div class="dash-panel">
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead><tr><th>Item</th><th>Seller</th><th>Category</th><th>Price</th><th>Status</th><th>Listed</th><th>Actions</th></tr></thead>
+            <tbody id="marketplaceTableBody"></tbody>
+          </table>
+        </div>
+        <div class="empty-state" id="marketplaceEmpty" style="display:none"><i class="fa-solid fa-box-open"></i><h3>No listings yet</h3></div>
+      </div>
+    </section>
+
+    
+    <section class="admin-tabpanel" id="tab-rentals">
+      <div class="dash-panel-head" style="margin-bottom:16px"><h3>Rental Hub Listings</h3></div>
+      <div class="dash-panel">
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead><tr><th>Item</th><th>Owner</th><th>Category</th><th>Rate/day</th><th>Availability</th><th>Listed</th><th>Actions</th></tr></thead>
+            <tbody id="rentalsTableBody"></tbody>
+          </table>
+        </div>
+        <div class="empty-state" id="rentalsEmpty" style="display:none"><i class="fa-solid fa-box-open"></i><h3>No rental listings yet</h3></div>
+      </div>
+    </section>
+
+  
+    <section class="admin-tabpanel" id="tab-lostfound">
+      <div class="dash-panel-head" style="margin-bottom:16px"><h3>Lost &amp; Found Reports</h3></div>
+      <div class="dash-panel">
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead><tr><th>Item</th><th>Reporter</th><th>Type</th><th>Location</th><th>Status</th><th>Reported</th><th>Actions</th></tr></thead>
+            <tbody id="lostfoundTableBody"></tbody>
+          </table>
+        </div>
+        <div class="empty-state" id="lostfoundEmpty" style="display:none"><i class="fa-solid fa-box-open"></i><h3>No reports yet</h3></div>
+      </div>
+    </section>
+
+    <section class="admin-tabpanel" id="tab-messages">
+      <div class="dash-panel-head" style="margin-bottom:16px"><h3>Contact Messages</h3></div>
+      <div class="dash-panel">
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead><tr><th>From</th><th>Subject</th><th>Message</th><th>Status</th><th>Received</th><th>Actions</th></tr></thead>
+            <tbody id="messagesTableBody"></tbody>
+          </table>
+        </div>
+        <div class="empty-state" id="messagesEmpty" style="display:none"><i class="fa-solid fa-envelope-open"></i><h3>No messages yet</h3></div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<div class="modal-overlay" id="confirmModal">
+  <div class="modal-box text-center">
+    <div class="feature-icon" style="width:56px;height:56px;font-size:1.3rem;background:#ef4444;margin:0 auto 16px"><i class="fa-solid fa-triangle-exclamation"></i></div>
+    <h3 id="confirmTitle" style="margin-bottom:8px">Are you sure?</h3>
+    <p class="text-muted" id="confirmText" style="margin-bottom:22px">This action cannot be undone.</p>
+    <div class="flex gap-12">
+      <button class="btn btn-outline btn-block" onclick="closeModal('confirmModal')">Cancel</button>
+      <button class="btn btn-danger btn-block" id="confirmActionBtn">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<button id="back-to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+<script src="js/main.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

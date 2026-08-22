@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Profile — CampusConnect</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+<div id="loading-screen"><div class="loader-logo"><i class="fa-solid fa-graduation-cap"></i> CampusConnect</div><div class="loader-ring"></div></div>
+<div id="scroll-progress"></div>
+
+<nav class="navbar">
+  <div class="container nav-inner">
+    <a href="index.html" class="brand"><span class="brand-mark"><i class="fa-solid fa-graduation-cap"></i></span>CampusConnect</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="marketplace.html">Marketplace</a></li>
+      <li><a href="rental.html">Rental Hub</a></li>
+      <li><a href="lostfound.html">Lost &amp; Found</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="icon-btn dark-toggle" aria-label="Toggle dark mode"><i class="fa-solid fa-moon"></i></button>
+      <a href="dashboard.html" class="icon-btn" aria-label="Dashboard"><i class="fa-solid fa-gauge"></i></a>
+      <button class="nav-toggle icon-btn"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+</nav>
+
+<section class="container" style="padding-top:calc(var(--nav-h) + 40px); padding-bottom:90px">
+
+  <div class="profile-header reveal in">
+    <div class="profile-avatar-wrap">
+      <div class="profile-avatar" id="avatarInitials">AS</div>
+      <button class="avatar-edit" onclick="openModal('editProfileModal')" aria-label="Edit photo"><i class="fa-solid fa-pen"></i></button>
+    </div>
+    <div style="flex:1; min-width:220px">
+      <h2 id="profileName">Aarav Sharma</h2>
+      <p class="text-muted" id="profileMeta">Computer Science · CS2023001</p>
+      <div class="flex gap-8" style="margin-top:10px; flex-wrap:wrap">
+        <span class="badge badge-green"><i class="fa-solid fa-star"></i> 4.9 Rating</span>
+        <span class="badge badge-blue"><i class="fa-solid fa-calendar"></i> Member since 2024</span>
+      </div>
+    </div>
+    <button class="btn btn-outline ripple" onclick="openModal('editProfileModal')"><i class="fa-solid fa-pen"></i> Edit Profile</button>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="posted">Posted Items</button>
+    <button class="tab-btn" data-tab="rentals">Rental History</button>
+    <button class="tab-btn" data-tab="lostfound">Lost &amp; Found History</button>
+  </div>
+
+  <div id="tab-posted" class="tab-panel">
+    <div class="dash-panel">
+      <div class="activity-row">
+        <div class="activity-icon" style="background:var(--primary)"><i class="fa-solid fa-calculator"></i></div>
+        <div style="flex:1"><strong>Scientific Calculator</strong><div class="text-muted" style="font-size:.85rem">Marketplace · $18.00</div></div>
+        <span class="badge badge-green">Available</span>
+      </div>
+      <div class="activity-row">
+        <div class="activity-icon" style="background:var(--primary)"><i class="fa-solid fa-book"></i></div>
+        <div style="flex:1"><strong>Chemistry Textbook Set</strong><div class="text-muted" style="font-size:.85rem">Marketplace · $45.00</div></div>
+        <span class="badge badge-amber">Reserved</span>
+      </div>
+      <div class="activity-row">
+        <div class="activity-icon" style="background:var(--secondary)"><i class="fa-solid fa-camera"></i></div>
+        <div style="flex:1"><strong>Badminton Racket Set</strong><div class="text-muted" style="font-size:.85rem">Rental Hub · $4.00/day</div></div>
+        <span class="badge badge-green">Available</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-rentals" class="tab-panel" style="display:none">
+    <div class="dash-panel">
+      <div class="activity-row">
+        <div class="activity-icon" style="background:var(--secondary)"><i class="fa-solid fa-repeat"></i></div>
+        <div style="flex:1"><strong>DSLR Camera</strong><div class="text-muted" style="font-size:.85rem">Rented from Diya Patel · Jun 28 – Jul 01</div></div>
+        <span class="badge badge-blue">Active</span>
+      </div>
+      <div class="activity-row">
+        <div class="activity-icon" style="background:var(--secondary)"><i class="fa-solid fa-repeat"></i></div>
+        <div style="flex:1"><strong>Camping Tent</strong><div class="text-muted" style="font-size:.85rem">Rented from Sara Iyer · May 12 – May 15</div></div>
+        <span class="badge badge-green">Returned</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-lostfound" class="tab-panel" style="display:none">
+    <div class="dash-panel">
+      <div class="activity-row">
+        <div class="activity-icon" style="background:#ef4444"><i class="fa-solid fa-circle-question"></i></div>
+        <div style="flex:1"><strong>Blue Hydro Flask Water Bottle</strong><div class="text-muted" style="font-size:.85rem">Reported Lost · Central Library</div></div>
+        <span class="badge badge-amber">Open</span>
+      </div>
+      <div class="activity-row">
+        <div class="activity-icon" style="background:var(--primary)"><i class="fa-solid fa-hand-holding"></i></div>
+        <div style="flex:1"><strong>Black Umbrella</strong><div class="text-muted" style="font-size:.85rem">Reported Found · Engineering Block</div></div>
+        <span class="badge badge-green">Resolved</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="modal-overlay" id="editProfileModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>Edit profile</h3>
+      <button class="modal-close" onclick="closeModal('editProfileModal')"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <form id="editProfileForm">
+      <div class="field"><label>Full Name</label><div class="input-wrap"><i class="fa-solid fa-user input-icon"></i><input type="text" id="edit-name" value="Aarav Sharma"></div></div>
+      <div class="field"><label>Department</label><div class="input-wrap"><i class="fa-solid fa-building-columns input-icon"></i><input type="text" id="edit-department" value="Computer Science"></div></div>
+      <div class="field"><label>Phone</label><div class="input-wrap"><i class="fa-solid fa-phone input-icon"></i><input type="text" id="edit-phone" placeholder="+1 234 567 8900"></div></div>
+      <div class="field"><label>Bio</label><textarea id="edit-bio" placeholder="A short note about you...">Third-year CS student, always up for trading textbooks.</textarea></div>
+      <button type="submit" class="btn btn-primary btn-block ripple"><i class="fa-solid fa-check"></i> Save Changes</button>
+    </form>
+  </div>
+</div>
+
+<button id="back-to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+<script src="js/main.js"></script>
+<script>
+document.querySelectorAll('.tab-btn').forEach(tab => tab.addEventListener('click', () => {
+  document.querySelectorAll('.tab-btn').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p => p.style.display = 'none');
+  tab.classList.add('active');
+  document.getElementById('tab-' + tab.dataset.tab).style.display = 'block';
+}));
+
+(async () => {
+  const res = await apiRequest('profile.php', 'GET');
+  if (res.success && res.user) {
+    const u = res.user;
+    document.getElementById('profileName').textContent = u.full_name;
+    document.getElementById('profileMeta').textContent = `${u.department || 'Student'} ${u.student_id ? '· ' + u.student_id : ''}`;
+    document.getElementById('avatarInitials').textContent = u.full_name.split(' ').map(w => w[0]).join('').slice(0,2).toUpperCase();
+    document.getElementById('edit-name').value = u.full_name || '';
+    document.getElementById('edit-department').value = u.department || '';
+    document.getElementById('edit-phone').value = u.phone || '';
+    document.getElementById('edit-bio').value = u.bio || '';
+  }
+})();
+
+document.getElementById('editProfileForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const payload = {
+    full_name: document.getElementById('edit-name').value.trim(),
+    department: document.getElementById('edit-department').value.trim(),
+    phone: document.getElementById('edit-phone').value.trim(),
+    bio: document.getElementById('edit-bio').value.trim(),
+  };
+  const res = await apiRequest('profile.php', 'PUT', payload);
+  closeModal('editProfileModal');
+  if (res.success) {
+    document.getElementById('profileName').textContent = payload.full_name;
+    document.getElementById('avatarInitials').textContent = payload.full_name.split(' ').map(w => w[0]).join('').slice(0,2).toUpperCase();
+    showToast('Profile updated successfully!', 'success');
+  } else {
+    showToast(res.message || 'Log in to save changes to your profile.', 'warn');
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register — CampusConnect</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+<div id="loading-screen"><div class="loader-logo"><i class="fa-solid fa-graduation-cap"></i> CampusConnect</div><div class="loader-ring"></div></div>
+<div id="scroll-progress"></div>
+
+<nav class="navbar">
+  <div class="container nav-inner">
+    <a href="index.html" class="brand"><span class="brand-mark"><i class="fa-solid fa-graduation-cap"></i></span>CampusConnect</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="marketplace.html">Marketplace</a></li>
+      <li><a href="rental.html">Rental Hub</a></li>
+      <li><a href="lostfound.html">Lost &amp; Found</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="icon-btn dark-toggle" aria-label="Toggle dark mode"><i class="fa-solid fa-moon"></i></button>
+      <a href="login.html" class="btn btn-outline btn-sm">Log In</a>
+      <button class="nav-toggle icon-btn"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+</nav>
+
+<section class="auth-wrap">
+  <div class="auth-card reveal-scale in">
+    <div class="auth-head">
+      <h1>Create your account</h1>
+      <p>Join thousands of students buying, renting, and reconnecting with lost items.</p>
+    </div>
+
+    <form id="registerForm" novalidate>
+      <div class="field" id="f-name">
+        <label for="full_name">Full Name</label>
+        <div class="input-wrap">
+          <i class="fa-solid fa-user input-icon"></i>
+          <input type="text" id="full_name" name="full_name" placeholder="Aarav Sharma" autocomplete="name">
+        </div>
+        <div class="field-error">Please enter your full name.</div>
+      </div>
+
+      <div class="field" id="f-email">
+        <label for="email">Campus Email</label>
+        <div class="input-wrap">
+          <i class="fa-solid fa-envelope input-icon"></i>
+          <input type="email" id="email" name="email" placeholder="you@campus.edu" autocomplete="email">
+        </div>
+        <div class="field-error">Please enter a valid email address.</div>
+      </div>
+
+      <div class="field" id="f-student">
+        <label for="student_id">Student ID <span class="text-muted">(optional)</span></label>
+        <div class="input-wrap">
+          <i class="fa-solid fa-id-card input-icon"></i>
+          <input type="text" id="student_id" name="student_id" placeholder="CS2023001">
+        </div>
+      </div>
+
+      <div class="field" id="f-password">
+        <label for="password">Password</label>
+        <div class="input-wrap">
+          <i class="fa-solid fa-lock input-icon"></i>
+          <input type="password" id="password" name="password" placeholder="At least 8 characters" autocomplete="new-password">
+          <i class="fa-solid fa-eye toggle-pass" data-target="password"></i>
+        </div>
+        <div class="strength-meter"><span></span><span></span><span></span><span></span></div>
+        <div class="strength-label">Password strength: <strong id="strengthText">—</strong></div>
+        <div class="field-error">Use 8+ characters with an uppercase letter and a number.</div>
+      </div>
+
+      <div class="field" id="f-confirm">
+        <label for="confirm_password">Confirm Password</label>
+        <div class="input-wrap">
+          <i class="fa-solid fa-lock input-icon"></i>
+          <input type="password" id="confirm_password" name="confirm_password" placeholder="Re-enter your password" autocomplete="new-password">
+          <i class="fa-solid fa-eye toggle-pass" data-target="confirm_password"></i>
+        </div>
+        <div class="field-error">Passwords do not match.</div>
+      </div>
+
+      <div class="form-row-between">
+        <label class="checkbox-row"><input type="checkbox" id="terms" required> I agree to the <a href="#" style="color:var(--primary-dark);font-weight:600">Terms</a> &amp; <a href="#" style="color:var(--primary-dark);font-weight:600">Privacy Policy</a></label>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block ripple" id="registerBtn">
+        <i class="fa-solid fa-user-plus"></i> Create Account
+      </button>
+    </form>
+
+    <div class="auth-foot">Already have an account? <a href="login.html">Log in</a></div>
+  </div>
+</section>
+
+
+<div class="modal-overlay" id="successModal">
+  <div class="modal-box text-center">
+    <div class="success-check"><i class="fa-solid fa-check"></i></div>
+    <h2 style="margin-bottom:8px">Welcome to CampusConnect!</h2>
+    <p class="text-muted" style="margin-bottom:24px">Your account has been created successfully.</p>
+    <a href="dashboard.html" class="btn btn-primary btn-block ripple">Go to Dashboard</a>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+<script>
+const form = document.getElementById('registerForm');
+const pwdInput = document.getElementById('password');
+const meterBars = document.querySelectorAll('.strength-meter span');
+const strengthText = document.getElementById('strengthText');
+const strengthColors = ['#ef4444', '#f59e0b', '#38BDF8', '#10B981'];
+const strengthLabels = ['Weak', 'Fair', 'Good', 'Strong'];
+
+pwdInput.addEventListener('input', () => {
+  const score = passwordStrength(pwdInput.value);
+  meterBars.forEach((bar, i) => { bar.style.background = i < score ? strengthColors[Math.max(score - 1, 0)] : ''; });
+  strengthText.textContent = pwdInput.value ? strengthLabels[Math.max(score - 1, 0)] : '—';
+});
+
+document.querySelectorAll('.toggle-pass').forEach(icon => {
+  icon.addEventListener('click', () => {
+    const input = document.getElementById(icon.dataset.target);
+    const show = input.type === 'password';
+    input.type = show ? 'text' : 'password';
+    icon.className = show ? 'fa-solid fa-eye-slash toggle-pass' : 'fa-solid fa-eye toggle-pass';
+    icon.dataset.target = input.id;
+  });
+});
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const name = document.getElementById('full_name').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const studentId = document.getElementById('student_id').value.trim();
+  const password = pwdInput.value;
+  const confirm = document.getElementById('confirm_password').value;
+  const terms = document.getElementById('terms').checked;
+
+  let valid = true;
+  setFieldState(document.getElementById('f-name'), name.length >= 2);
+  if (name.length < 2) valid = false;
+
+  setFieldState(document.getElementById('f-email'), isValidEmail(email));
+  if (!isValidEmail(email)) valid = false;
+
+  const pwdOk = password.length >= 8 && /[A-Z]/.test(password) && /[0-9]/.test(password);
+  setFieldState(document.getElementById('f-password'), pwdOk);
+  if (!pwdOk) valid = false;
+
+  setFieldState(document.getElementById('f-confirm'), confirm === password && confirm.length > 0);
+  if (confirm !== password || !confirm) valid = false;
+
+  if (!terms) { showToast('Please accept the Terms & Privacy Policy to continue.', 'warn'); valid = false; }
+  if (!valid) return;
+
+  const btn = document.getElementById('registerBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Creating account...';
+
+  const res = await apiRequest('register.php', 'POST', { full_name: name, email, student_id: studentId, password });
+
+  btn.disabled = false;
+  btn.innerHTML = '<i class="fa-solid fa-user-plus"></i> Create Account';
+
+  if (res.success) {
+    openModal('successModal');
+  } else {
+    showToast(res.message || 'Registration failed. Please try again.', 'error');
+  }
+});
+</script>
+</body>
+</html>

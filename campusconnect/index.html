@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CampusConnect — Student Marketplace & Lost and Found</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+<div id="loading-screen">
+  <div class="loader-logo"><i class="fa-solid fa-graduation-cap"></i> CampusConnect</div>
+  <div class="loader-ring"></div>
+</div>
+<div id="scroll-progress"></div>
+
+<nav class="navbar">
+  <div class="container nav-inner">
+    <a href="index.html" class="brand"><span class="brand-mark"><i class="fa-solid fa-graduation-cap"></i></span>CampusConnect</a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="marketplace.html">Marketplace</a></li>
+      <li><a href="rental.html">Rental Hub</a></li>
+      <li><a href="lostfound.html">Lost &amp; Found</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="icon-btn dark-toggle" aria-label="Toggle dark mode"><i class="fa-solid fa-moon"></i></button>
+      <a href="login.html" class="btn btn-outline btn-sm">Log In</a>
+      <a href="register.html" class="btn btn-primary btn-sm ripple">Get Started</a>
+      <button class="nav-toggle icon-btn" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow"><i class="fa-solid fa-sparkles"></i> Built for your campus</span>
+      <h1>Buy, rent, and find <span class="text-gradient">everything campus</span> in one place</h1>
+      <p>CampusConnect is your student hub for a trusted marketplace, easy rentals, and a smarter way to reunite lost items with their owners.</p>
+      <div class="hero-actions">
+        <a href="register.html" class="btn btn-primary ripple"><i class="fa-solid fa-rocket"></i> Join CampusConnect</a>
+        <a href="marketplace.html" class="btn btn-outline ripple"><i class="fa-solid fa-store"></i> Browse Marketplace</a>
+      </div>
+      <div class="hero-trust">
+        <div class="avatar-stack"><span>AS</span><span>DP</span><span>RK</span><span>+</span></div>
+        <span>Trusted by 4,800+ students across campus</span>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="hero-card">
+        <img class="hero-illustration" src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=900&auto=format&fit=crop" alt="Students collaborating on campus">
+      </div>
+      <div class="float-chip chip-1"><span class="ic" style="background:var(--primary)"><i class="fa-solid fa-tag"></i></span>New listing<br><small class="text-muted">Calculus Textbook</small></div>
+      <div class="float-chip chip-2"><span class="ic" style="background:var(--secondary)"><i class="fa-solid fa-circle-check"></i></span>Item returned<br><small class="text-muted">Lost ID Card</small></div>
+    </div>
+  </div>
+</header>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Why CampusConnect</span>
+      <h2>Everything a student needs, <span class="text-gradient">nothing they don't</span></h2>
+      <p>Three tools, one login — built specifically for campus life.</p>
+    </div>
+    <div class="grid-3 stagger">
+      <div class="feature-card reveal">
+        <div class="feature-icon"><i class="fa-solid fa-shop"></i></div>
+        <h3>Student Marketplace</h3>
+        <p>List textbooks, electronics, and dorm essentials — or find great deals from students near you.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon" style="background:var(--secondary)"><i class="fa-solid fa-repeat"></i></div>
+        <h3>Rental Hub</h3>
+        <p>Rent cameras, calculators, costumes, and gear by the day, with built-in availability tracking.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon" style="background:var(--accent)"><i class="fa-solid fa-magnifying-glass-location"></i></div>
+        <h3>Lost &amp; Found</h3>
+        <p>Report a lost item or something you found, and get matched with the right owner faster.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="stats-band grid-4 reveal-scale">
+      <div class="stat-item"><div class="stat-num"><span data-count="4800" data-suffix="+">0</span></div><div class="stat-label">Active Students</div></div>
+      <div class="stat-item"><div class="stat-num"><span data-count="2300" data-suffix="+">0</span></div><div class="stat-label">Items Listed</div></div>
+      <div class="stat-item"><div class="stat-num"><span data-count="960" data-suffix="+">0</span></div><div class="stat-label">Items Reunited</div></div>
+      <div class="stat-item"><div class="stat-num"><span data-count="98" data-suffix="%">0</span></div><div class="stat-label">Satisfaction Rate</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Simple by design</span>
+      <h2>Get started in three steps</h2>
+    </div>
+    <div class="grid-3 stagger">
+      <div class="feature-card reveal">
+        <div class="feature-icon"><i class="fa-solid fa-user-plus"></i></div>
+        <h3>1. Create your account</h3>
+        <p>Sign up with your campus email in under a minute.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon" style="background:var(--secondary)"><i class="fa-solid fa-list-check"></i></div>
+        <h3>2. Post or browse</h3>
+        <p>List an item to sell or rent, or search what's already available.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon" style="background:var(--accent)"><i class="fa-solid fa-handshake"></i></div>
+        <h3>3. Connect &amp; go</h3>
+        <p>Message the seller, owner, or finder directly and meet up on campus.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Loved on campus</span>
+      <h2>What students are saying</h2>
+    </div>
+    <div class="grid-3 stagger">
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p>"Found my lost wallet within a day of posting it on Lost &amp; Found. This should exist at every university."</p>
+        <div class="testi-person"><div class="testi-avatar">AS</div><div><strong>Aarav Sharma</strong><div class="text-muted" style="font-size:.8rem">Computer Science, Year 3</div></div></div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p>"Rented a DSLR for a weekend project instead of buying one. Saved me a ton of money."</p>
+        <div class="testi-person"><div class="testi-avatar">DP</div><div><strong>Diya Patel</strong><div class="text-muted" style="font-size:.8rem">Electrical Engineering, Year 2</div></div></div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p>"Sold three semesters' worth of textbooks in a week. The marketplace is genuinely easy to use."</p>
+        <div class="testi-person"><div class="testi-avatar">RK</div><div><strong>Rohan Kumar</strong><div class="text-muted" style="font-size:.8rem">Mechanical Engineering, Year 4</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container text-center reveal">
+    <h2 style="margin-bottom:14px">Ready to join your campus community?</h2>
+    <p class="text-muted" style="margin-bottom:28px">It's free for all verified students.</p>
+    <a href="register.html" class="btn btn-primary ripple"><i class="fa-solid fa-arrow-right"></i> Create your free account</a>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="brand"><span class="brand-mark"><i class="fa-solid fa-graduation-cap"></i></span>CampusConnect</a>
+        <p>The trusted marketplace, rental hub, and lost &amp; found built for student life.</p>
+        <div class="social-row">
+          <a href="#" class="icon-btn"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="icon-btn"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" class="icon-btn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#" class="icon-btn"><i class="fa-brands fa-discord"></i></a>
+        </div>
+      </div>
+      <div class="footer-col"><h4>Platform</h4><ul>
+        <li><a href="marketplace.html">Marketplace</a></li>
+        <li><a href="rental.html">Rental Hub</a></li>
+        <li><a href="lostfound.html">Lost &amp; Found</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Account</h4><ul>
+        <li><a href="login.html">Log In</a></li>
+        <li><a href="register.html">Register</a></li>
+        <li><a href="profile.html">Profile</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Support</h4><ul>
+        <li><a href="contact.html">Contact Us</a></li>
+        <li><a href="contact.html#faq">FAQs</a></li>
+        <li><a href="#">Safety Tips</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 CampusConnect. All rights reserved.</span>
+      <span>Made for student communities everywhere.</span>
+    </div>
+  </div>
+</footer>
+
+<button id="back-to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+<script src="js/main.js"></script>
+</body>
+</html>

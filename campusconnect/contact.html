@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us — CampusConnect</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+.faq-item { border-bottom: 1px solid var(--border); padding: 18px 0; }
+.faq-q { display: flex; align-items: center; justify-content: space-between; cursor: pointer; font-weight: 600; }
+.faq-a { max-height: 0; overflow: hidden; transition: max-height .35s ease; color: var(--text-muted); font-size: .92rem; }
+.faq-item.open .faq-a { max-height: 200px; margin-top: 10px; }
+.faq-item.open .faq-q i { transform: rotate(180deg); }
+.faq-q i { transition: transform .3s ease; }
+.map-placeholder {
+  height: 280px; border-radius: var(--radius-md); background: var(--grad-soft); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 10px; color: var(--text-muted);
+}
+</style>
+</head>
+<body>
+
+<div id="loading-screen"><div class="loader-logo"><i class="fa-solid fa-graduation-cap"></i> CampusConnect</div><div class="loader-ring"></div></div>
+<div id="scroll-progress"></div>
+
+<nav class="navbar">
+  <div class="container nav-inner">
+    <a href="index.html" class="brand"><span class="brand-mark"><i class="fa-solid fa-graduation-cap"></i></span>CampusConnect</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="marketplace.html">Marketplace</a></li>
+      <li><a href="rental.html">Rental Hub</a></li>
+      <li><a href="lostfound.html">Lost &amp; Found</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="icon-btn dark-toggle" aria-label="Toggle dark mode"><i class="fa-solid fa-moon"></i></button>
+      <a href="login.html" class="btn btn-outline btn-sm">Log In</a>
+      <a href="register.html" class="btn btn-primary btn-sm ripple">Get Started</a>
+      <button class="nav-toggle icon-btn"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+</nav>
+
+<header class="section" style="padding-top:calc(var(--nav-h) + 50px); padding-bottom:20px">
+  <div class="container text-center reveal in">
+    <span class="eyebrow">Get in touch</span>
+    <h1 style="font-size:clamp(1.9rem,3.6vw,2.6rem)">We'd love to hear from you</h1>
+    <p class="text-muted" style="max-width:520px; margin:12px auto 0">Questions, feedback, or a partnership idea — our team typically replies within 24 hours.</p>
+  </div>
+</header>
+
+<section class="section">
+  <div class="container grid-2" style="align-items:start; gap:40px">
+    <div class="card reveal">
+      <h3 style="margin-bottom:20px">Send us a message</h3>
+      <form id="contactForm" novalidate>
+        <div class="field" id="c-name">
+          <label>Full Name</label>
+          <div class="input-wrap"><i class="fa-solid fa-user input-icon"></i><input type="text" id="cf-name" placeholder="Your name"></div>
+          <div class="field-error">Please enter your name.</div>
+        </div>
+        <div class="field" id="c-email">
+          <label>Email</label>
+          <div class="input-wrap"><i class="fa-solid fa-envelope input-icon"></i><input type="email" id="cf-email" placeholder="you@campus.edu"></div>
+          <div class="field-error">Please enter a valid email address.</div>
+        </div>
+        <div class="field"><label>Subject</label><div class="input-wrap"><i class="fa-solid fa-tag input-icon"></i><input type="text" id="cf-subject" placeholder="What's this about?"></div></div>
+        <div class="field" id="c-message">
+          <label>Message</label>
+          <textarea id="cf-message" placeholder="Tell us how we can help..."></textarea>
+          <div class="field-error">Please enter a message (at least 5 characters).</div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block ripple" id="contactBtn"><i class="fa-solid fa-paper-plane"></i> Send Message</button>
+      </form>
+    </div>
+
+    <div class="reveal">
+      <div class="map-placeholder" style="margin-bottom:26px">
+        <i class="fa-solid fa-map-location-dot" style="font-size:2.2rem"></i>
+        <span>Campus location map</span>
+        <small>123 University Avenue, Campus Town</small>
+      </div>
+      <div class="card" style="margin-bottom:20px">
+        <h4 style="margin-bottom:14px">Support Information</h4>
+        <div class="flex items-center gap-12" style="margin-bottom:12px"><div class="feature-icon" style="width:38px;height:38px;font-size:1rem"><i class="fa-solid fa-envelope"></i></div> support@campusconnect.edu</div>
+        <div class="flex items-center gap-12" style="margin-bottom:12px"><div class="feature-icon" style="width:38px;height:38px;font-size:1rem;background:var(--secondary)"><i class="fa-solid fa-phone"></i></div> +1 (555) 012-3456</div>
+        <div class="flex items-center gap-12"><div class="feature-icon" style="width:38px;height:38px;font-size:1rem;background:var(--accent)"><i class="fa-solid fa-clock"></i></div> Mon–Fri, 9 AM – 6 PM</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="faq">
+  <div class="container" style="max-width:760px">
+    <div class="section-head reveal">
+      <span class="eyebrow">FAQs</span>
+      <h2>Frequently asked questions</h2>
+    </div>
+    <div class="faq-item reveal">
+      <div class="faq-q">Is CampusConnect free to use? <i class="fa-solid fa-chevron-down"></i></div>
+      <div class="faq-a">Yes — CampusConnect is completely free for all verified students on your campus.</div>
+    </div>
+    <div class="faq-item reveal">
+      <div class="faq-q">How do I verify my student account? <i class="fa-solid fa-chevron-down"></i></div>
+      <div class="faq-a">Register using your official campus email address. We'll send a confirmation link to activate your account.</div>
+    </div>
+    <div class="faq-item reveal">
+      <div class="faq-q">What happens if I don't return a rented item on time? <i class="fa-solid fa-chevron-down"></i></div>
+      <div class="faq-a">You'll get a reminder notification, and the item owner will be notified so you can coordinate a new return time.</div>
+    </div>
+    <div class="faq-item reveal">
+      <div class="faq-q">How does the Lost &amp; Found matching work? <i class="fa-solid fa-chevron-down"></i></div>
+      <div class="faq-a">When you report a lost or found item, CampusConnect surfaces similar reports so you can connect directly with the other student.</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="brand"><span class="brand-mark"><i class="fa-solid fa-graduation-cap"></i></span>CampusConnect</a>
+        <p>The trusted marketplace, rental hub, and lost &amp; found built for student life.</p>
+        <div class="social-row">
+          <a href="#" class="icon-btn"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="icon-btn"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" class="icon-btn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#" class="icon-btn"><i class="fa-brands fa-discord"></i></a>
+        </div>
+      </div>
+      <div class="footer-col"><h4>Platform</h4><ul>
+        <li><a href="marketplace.html">Marketplace</a></li>
+        <li><a href="rental.html">Rental Hub</a></li>
+        <li><a href="lostfound.html">Lost &amp; Found</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Account</h4><ul>
+        <li><a href="login.html">Log In</a></li>
+        <li><a href="register.html">Register</a></li>
+        <li><a href="profile.html">Profile</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Support</h4><ul>
+        <li><a href="contact.html">Contact Us</a></li>
+        <li><a href="contact.html#faq">FAQs</a></li>
+        <li><a href="#">Safety Tips</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 CampusConnect. All rights reserved.</span>
+      <span>Made for student communities everywhere.</span>
+    </div>
+  </div>
+</footer>
+
+<button id="back-to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+<script src="js/main.js"></script>
+<script>
+document.querySelectorAll('.faq-item').forEach(item => {
+  item.querySelector('.faq-q').addEventListener('click', () => {
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+  });
+});
+
+document.getElementById('contactForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const name = document.getElementById('cf-name').value.trim();
+  const email = document.getElementById('cf-email').value.trim();
+  const subject = document.getElementById('cf-subject').value.trim();
+  const message = document.getElementById('cf-message').value.trim();
+
+  let valid = true;
+  setFieldState(document.getElementById('c-name'), name.length >= 2);
+  if (name.length < 2) valid = false;
+  setFieldState(document.getElementById('c-email'), isValidEmail(email));
+  if (!isValidEmail(email)) valid = false;
+  setFieldState(document.getElementById('c-message'), message.length >= 5);
+  if (message.length < 5) valid = false;
+  if (!valid) return;
+
+  const btn = document.getElementById('contactBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending...';
+
+  const res = await apiRequest('contact.php', 'POST', { name, email, subject, message });
+
+  btn.disabled = false;
+  btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Send Message';
+
+  if (res.success) {
+    showToast(res.message || 'Thanks for reaching out! We\'ll be in touch soon.', 'success');
+    e.target.reset();
+  } else {
+    showToast(res.message || 'Something went wrong. Please try again.', 'error');
+  }
+});
+</script>
+</body>
+</html>

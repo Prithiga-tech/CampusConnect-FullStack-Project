@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — CampusConnect</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+<div id="loading-screen"><div class="loader-logo"><i class="fa-solid fa-graduation-cap"></i> CampusConnect</div><div class="loader-ring"></div></div>
+<div id="scroll-progress"></div>
+
+<nav class="navbar">
+  <div class="container nav-inner">
+    <a href="index.html" class="brand"><span class="brand-mark"><i class="fa-solid fa-graduation-cap"></i></span>CampusConnect</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="marketplace.html">Marketplace</a></li>
+      <li><a href="rental.html">Rental Hub</a></li>
+      <li><a href="lostfound.html">Lost &amp; Found</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="icon-btn dark-toggle" aria-label="Toggle dark mode"><i class="fa-solid fa-moon"></i></button>
+      <a href="admin.html" class="icon-btn admin-nav-link" style="display:none" aria-label="Admin Panel" title="Admin Panel"><i class="fa-solid fa-shield-halved"></i></a>
+      <button class="icon-btn" aria-label="Notifications" id="notifBtn" style="position:relative">
+        <i class="fa-solid fa-bell"></i>
+        <span style="position:absolute;top:6px;right:7px;width:8px;height:8px;border-radius:50%;background:#ef4444"></span>
+      </button>
+      <a href="profile.html" class="icon-btn" aria-label="Profile"><i class="fa-solid fa-user"></i></a>
+      <button class="nav-toggle icon-btn"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+</nav>
+
+<div class="dash-shell">
+  <aside class="sidebar">
+    <div class="sidebar-link active"><i class="fa-solid fa-gauge"></i> Dashboard</div>
+    <a href="marketplace.html" class="sidebar-link"><i class="fa-solid fa-shop"></i> Marketplace</a>
+    <a href="rental.html" class="sidebar-link"><i class="fa-solid fa-repeat"></i> Rental Hub</a>
+    <a href="lostfound.html" class="sidebar-link"><i class="fa-solid fa-magnifying-glass-location"></i> Lost &amp; Found</a>
+    <a href="profile.html" class="sidebar-link"><i class="fa-solid fa-user"></i> My Profile</a>
+    <a href="contact.html" class="sidebar-link"><i class="fa-solid fa-headset"></i> Support</a>
+    <a href="admin.html" class="sidebar-link admin-nav-link" style="display:none"><i class="fa-solid fa-shield-halved"></i> Admin Panel</a>
+    <a href="login.html" id="logoutLink" class="sidebar-link" style="color:#ef4444"><i class="fa-solid fa-right-from-bracket"></i> Log Out</a>
+  </aside>
+
+  <main class="dash-main">
+    <div class="welcome-banner reveal in">
+      <div>
+        <h2 style="color:#fff; margin-bottom:6px">Welcome back, <span id="userNameSpan">Student</span> 👋</h2>
+        <p style="opacity:.92">Here's what's happening across your campus community today.</p>
+      </div>
+      <a href="marketplace.html#add" class="btn btn-white ripple"><i class="fa-solid fa-plus"></i> New Listing</a>
+    </div>
+
+    <div class="search-bar" style="margin-bottom:28px; max-width:480px">
+      <i class="fa-solid fa-magnifying-glass text-muted"></i>
+      <input type="text" placeholder="Search listings, rentals, or lost items..." id="dashSearch">
+    </div>
+
+    <div class="quick-grid">
+      <div class="quick-card reveal">
+        <div class="qi" style="background:var(--primary)"><i class="fa-solid fa-box"></i></div>
+        <div class="stat-num" style="font-size:1.6rem; color:var(--text)"><span data-count="6">0</span></div>
+        <div class="text-muted" style="font-size:.85rem">Active Listings</div>
+      </div>
+      <div class="quick-card reveal">
+        <div class="qi" style="background:var(--secondary)"><i class="fa-solid fa-repeat"></i></div>
+        <div class="stat-num" style="font-size:1.6rem; color:var(--text)"><span data-count="2">0</span></div>
+        <div class="text-muted" style="font-size:.85rem">Active Rentals</div>
+      </div>
+      <div class="quick-card reveal">
+        <div class="qi" style="background:var(--accent)"><i class="fa-solid fa-magnifying-glass-location"></i></div>
+        <div class="stat-num" style="font-size:1.6rem; color:var(--text)"><span data-count="1">0</span></div>
+        <div class="text-muted" style="font-size:.85rem">Lost &amp; Found Reports</div>
+      </div>
+      <div class="quick-card reveal">
+        <div class="qi" style="background:#f59e0b"><i class="fa-solid fa-star"></i></div>
+        <div class="stat-num" style="font-size:1.6rem; color:var(--text)"><span data-count="4.9">0</span></div>
+        <div class="text-muted" style="font-size:.85rem">Your Rating</div>
+      </div>
+    </div>
+
+    <div class="dash-panel reveal">
+      <div class="dash-panel-head">
+        <h3>Recent Activity</h3>
+        <a href="profile.html" style="color:var(--primary-dark); font-weight:600; font-size:.88rem">View all</a>
+      </div>
+      <div class="activity-row">
+        <div class="activity-icon" style="background:var(--primary)"><i class="fa-solid fa-tag"></i></div>
+        <div style="flex:1"><strong>You listed "Scientific Calculator"</strong><div class="text-muted" style="font-size:.85rem">Marketplace · 2 hours ago</div></div>
+        <span class="badge badge-green">Live</span>
+      </div>
+      <div class="activity-row">
+        <div class="activity-icon" style="background:var(--secondary)"><i class="fa-solid fa-repeat"></i></div>
+        <div style="flex:1"><strong>Rented "DSLR Camera" from Diya Patel</strong><div class="text-muted" style="font-size:.85rem">Rental Hub · Yesterday</div></div>
+        <span class="badge badge-blue">Active</span>
+      </div>
+      <div class="activity-row">
+        <div class="activity-icon" style="background:#ef4444"><i class="fa-solid fa-circle-question"></i></div>
+        <div style="flex:1"><strong>Reported lost "Blue Water Bottle"</strong><div class="text-muted" style="font-size:.85rem">Lost &amp; Found · 3 days ago</div></div>
+        <span class="badge badge-amber">Open</span>
+      </div>
+      <div class="activity-row">
+        <div class="activity-icon" style="background:var(--accent)"><i class="fa-solid fa-comment"></i></div>
+        <div style="flex:1"><strong>New message from Rohan Kumar</strong><div class="text-muted" style="font-size:.85rem">About "Chemistry Textbook Set" · 4 days ago</div></div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="dash-panel reveal">
+        <div class="dash-panel-head"><h3>Your Marketplace Items</h3></div>
+        <div class="activity-row"><div class="activity-icon" style="background:var(--primary)"><i class="fa-solid fa-calculator"></i></div><div style="flex:1"><strong>Scientific Calculator</strong><div class="text-muted" style="font-size:.85rem">$18.00</div></div><span class="badge badge-green">Available</span></div>
+        <div class="activity-row"><div class="activity-icon" style="background:var(--primary)"><i class="fa-solid fa-book"></i></div><div style="flex:1"><strong>Chemistry Textbook Set</strong><div class="text-muted" style="font-size:.85rem">$45.00</div></div><span class="badge badge-amber">Reserved</span></div>
+      </div>
+      <div class="dash-panel reveal">
+        <div class="dash-panel-head"><h3>Notifications</h3></div>
+        <div class="activity-row"><div class="activity-icon" style="background:var(--secondary)"><i class="fa-solid fa-bell"></i></div><div style="flex:1"><strong>Your rental is due tomorrow</strong><div class="text-muted" style="font-size:.85rem">Return "DSLR Camera" by 6 PM</div></div></div>
+        <div class="activity-row"><div class="activity-icon" style="background:var(--primary)"><i class="fa-solid fa-circle-check"></i></div><div style="flex:1"><strong>Item marked as found matches your report</strong><div class="text-muted" style="font-size:.85rem">Blue Water Bottle near Library</div></div></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<button id="back-to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+<script src="js/main.js"></script>
+<script>
+document.getElementById('logoutLink').addEventListener('click', async (e) => {
+  e.preventDefault();
+  await apiRequest('logout.php', 'POST');
+  window.location.href = 'login.html';
+});
+document.getElementById('notifBtn').addEventListener('click', () => showToast('You have 2 new notifications.', 'success'));
+</script>
+</body>
+</html>
