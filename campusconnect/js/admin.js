@@ -11,6 +11,7 @@ const demoStats = {
   ],
 };
 
+
 const demoUsers = [
   { id: 1, full_name: 'Aarav Sharma', email: 'aarav.sharma@campus.edu', student_id: 'CS2023001', department: 'Computer Science', is_admin: 0, status: 'Active', created_at: '2026-07-10' },
   { id: 2, full_name: 'Diya Patel', email: 'diya.patel@campus.edu', student_id: 'EE2023045', department: 'Electrical Engineering', is_admin: 0, status: 'Active', created_at: '2026-07-08' },
