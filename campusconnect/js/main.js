@@ -64,6 +64,8 @@ document.querySelectorAll('.dark-toggle').forEach(btn => {
   });
 });
 
+
+
 /* ---------- Scroll reveal ---------- */
 const revealObserver = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
