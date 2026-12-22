@@ -1,158 +1,186 @@
 <div align="center">
 
-# 🎓 CampusConnect
+<img src="assets/banner.svg" width="100%" alt="CampusConnect: the campus noticeboard, rebuilt for the web">
 
-### Buy. Rent. Recover. All in one campus platform.
+### A calculator to sell. A camera to borrow. An ID card gone missing.<br>One board for all of it.
 
-A full-stack web application that brings a student marketplace, rental hub, and lost & found system under one secure login.
+![HTML5](https://img.shields.io/badge/HTML5-1f2a44?style=flat-square&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1f2a44?style=flat-square&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-1f2a44?style=flat-square&logo=javascript&logoColor=white)
+![PHP](https://img.shields.io/badge/PHP-1f2a44?style=flat-square&logo=php&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-1f2a44?style=flat-square&logo=mysql&logoColor=white)
 
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![PHP](https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
-
-[Screenshots](#-screenshots) • [Features](#-features) • [Architecture](#-architecture) • [Security](#-security) • [Quick Start](#-quick-start)
+**[The Board](#the-board)** ・ **[Walkthrough](#walk-past-the-board)** ・ **[Snapshots](#snapshots)** ・ **[Under the Cork](#under-the-cork)** ・ **[Pin It Locally](#pin-it-locally)**
 
 </div>
 
 ---
 
-## 💡 The Problem
+## The notice that got buried
 
-Students buy, sell, rent, and report lost items through scattered chat groups and social media. Posts get buried and there is little moderation.
+Campus deals and lost-item alerts often live in chat groups and social feeds, where they are hard to organize and manage. **CampusConnect** gives each one a proper place: a full-stack web app where students list, rent and report, and administrators keep the board clean.
 
-**CampusConnect** replaces that with one organized, searchable, and admin-moderated platform.
+## The Board
 
-## ⚡ Highlights
+<table>
+<tr>
+<td width="33%" valign="top">
 
-| | |
-|---|---|
-| 🧩 **Full stack** | Responsive frontend, PHP JSON APIs, relational MySQL database |
-| 🔐 **Secure by design** | bcrypt hashing, PDO prepared statements, session authentication |
-| 👥 **Role-based access** | Separate student and admin experiences, enforced on the server |
-| 🛠️ **Real admin panel** | Platform statistics, user management, and content moderation |
-| 🎨 **Polished UI** | Glassmorphism, dark mode, skeleton loaders, toast notifications |
+### 🟨 For Sale
+**Marketplace**
 
-## 📸 Screenshots
+Create a listing, browse what others posted, and remove your own when you are done.
 
-<img width="100%" alt="CampusConnect screenshot 1" src="https://github.com/user-attachments/assets/e2189ce3-5998-441c-9259-28b9aa188f64" />
+</td>
+<td width="33%" valign="top">
 
-<img width="100%" alt="CampusConnect screenshot 2" src="https://github.com/user-attachments/assets/5d60a4c4-6972-4892-b75d-6c2e55ed0178" />
+### 🟩 For Rent
+**Rental Hub**
 
-## ✨ Features
+List a resource, browse rentals, view details and handle bookings.
 
-### For Students
+</td>
+<td width="33%" valign="top">
 
-- 🛒 **Marketplace:** create, browse, and remove your own listings.
-- 🔄 **Rental Hub:** list resources, browse rentals, and handle bookings.
-- 🔍 **Lost & Found:** report lost or found items and search existing reports.
-- 👤 **Personal space:** dashboard, profile management, wishlist and cart-style interactions.
-- 💬 **Support:** contact form and FAQs.
+### 🟥 Lost or Found
+**Reports**
 
-### For Administrators
+Report an item, search existing reports and manage your own.
 
-- 📊 **Dashboard:** totals for users, listings, open reports, and messages, plus recent activity.
-- 👥 **User control:** search, suspend, reactivate, promote, demote, and delete accounts.
-- 🧹 **Moderation:** remove inappropriate marketplace, rental, and lost & found posts.
-- 📨 **Inbox:** read and delete contact form submissions.
+</td>
+</tr>
+</table>
 
-## 🏗 Architecture
+**Also on the board:** personal dashboard, profile, wishlist and cart-style interactions, contact form and FAQs.
+
+## Walk past the board
 
 ```mermaid
 flowchart LR
-    U([Student / Admin]) --> F[Frontend<br/>HTML · CSS · JS]
-    F -->|JSON requests| A[PHP API Layer<br/>Auth · CRUD]
-    A -->|PDO| D[(MySQL)]
+    R([Register]) --> L([Log in]) --> D[Dashboard]
+    D --> M[Sell or browse]
+    D --> H[List or book a rental]
+    D --> F[Report or search items]
+    M & H & F -.-> A{{Admin moderation}}
 ```
 
-## 🔐 Security
+### The board keeper
 
-| Risk | Protection |
+| Keeper's job | What the admin can do |
 |---|---|
-| Stolen passwords | Stored as bcrypt hashes, never as plain text |
-| SQL injection | PDO prepared statements |
-| Unauthenticated access | PHP session checks |
-| Privilege escalation | `require_admin()` verifies `is_admin = 1` on admin endpoints |
+| 📊 Read the room | See totals for users, listings, open reports and messages, plus recent registrations and messages |
+| 👥 Manage members | Search, suspend, reactivate, promote, demote, delete |
+| 🧹 Take notices down | Remove marketplace, rental, and lost & found content |
+| 📨 Empty the inbox | View, mark as read, delete contact messages |
 
-## 🚀 Quick Start
+## Snapshots
 
-**You need:** XAMPP (Apache, PHP, MySQL), Git, and a browser.
+<div align="center">
 
-1. Clone into your XAMPP web root:
+<img src="https://github.com/user-attachments/assets/e2189ce3-5998-441c-9259-28b9aa188f64" width="92%" alt="CampusConnect interface, view one">
 
-   ```bash
-   cd C:\xampp\htdocs
-   git clone https://github.com/YOUR-USERNAME/CampusConnect.git
-   ```
+<sub>📌 Snapshot 01</sub>
 
-2. Start **Apache** and **MySQL** from the XAMPP Control Panel.
-3. Open `http://localhost/phpmyadmin`, create a database named `campusconnect`, and import `database/schema.sql`.
-4. Check the connection settings in `php/config.php`:
+<img src="https://github.com/user-attachments/assets/5d60a4c4-6972-4892-b75d-6c2e55ed0178" width="92%" alt="CampusConnect interface, view two">
 
-   ```php
-   $host = "localhost";
-   $dbname = "campusconnect";
-   $username = "root";
-   $password = "";
-   ```
+<sub>📌 Snapshot 02</sub>
 
-5. Visit `http://localhost/CampusConnect/`.
+</div>
 
-### 🔑 Demo Accounts
+**The look:** glassmorphism and gradients, dark mode, responsive and mobile-friendly layouts, scroll reveals, skeleton loaders, toasts and ripple buttons.
 
-| Role | Email | Password |
+## Under the Cork
+
+```mermaid
+flowchart TB
+    subgraph Browser
+      UI[HTML · CSS · JavaScript]
+    end
+    subgraph Server
+      API[PHP JSON APIs]
+      G[Session check<br/>require_admin]
+    end
+    DB[(MySQL<br/>users · items · rentals<br/>bookings · reports · messages)]
+    UI <--> API
+    API --- G
+    API <-->|PDO| DB
+```
+
+### Locks on the glass case
+
+- **Passwords** are hashed with bcrypt.
+- **Queries** use PDO prepared statements to reduce SQL injection risk.
+- **Sessions** keep users authenticated.
+- **Admin endpoints** call `require_admin()`, which requires `is_admin = 1`.
+
+<details>
+<summary><b>🗂 Open the filing cabinet (project structure)</b></summary>
+
+```text
+CampusConnect/
+├── index · register · login · dashboard (.html)
+├── marketplace · rental · lostfound (.html)
+├── profile · contact · admin (.html)
+├── css/style.css
+├── js/        main · marketplace · rental · lostfound · admin
+├── php/
+│   ├── config.php
+│   └── api/   register · login · logout · marketplace
+│       │      rental · lostfound · profile · contact
+│       └── admin/  stats · users · messages
+└── database/schema.sql
+```
+
+</details>
+
+## Pin It Locally
+
+**Bring:** XAMPP (Apache, PHP, MySQL), Git and a browser.
+
+```bash
+cd C:\xampp\htdocs
+git clone https://github.com/YOUR-USERNAME/CampusConnect.git
+```
+
+1. Start **Apache** and **MySQL** in XAMPP.
+2. In `http://localhost/phpmyadmin`, create the `campusconnect` database and import `database/schema.sql`.
+3. Set your database credentials in `php/config.php` (XAMPP default: user `root`, empty password).
+4. Open `http://localhost/CampusConnect/`.
+
+| Demo role | Email | Password |
 |---|---|---|
 | Admin | `admin@campusconnect.edu` | `Password123` |
 | Student | `aarav.sharma@campus.edu` | `Password123` |
 
-> ⚠️ For local demonstration only. Change or remove these before any deployment, and never commit real credentials.
+> [!WARNING]
+> Demo accounts are for local academic use only. Change or remove them before any deployment.
 
 <details>
-<summary><b>📁 Project Structure</b></summary>
+<summary><b>🧪 Inspection checklist (areas to test)</b></summary>
 
-```text
-CampusConnect/
-├── *.html              # Home, auth, dashboard, modules, admin
-├── css/style.css
-├── js/                 # main, marketplace, rental, lostfound, admin
-├── php/
-│   ├── config.php
-│   └── api/            # register, login, logout, module APIs
-│       └── admin/      # stats, users, messages
-├── database/schema.sql
-└── README.md
-```
-
-</details>
-
-<details>
-<summary><b>🧪 Test Checklist</b></summary>
-
-- **Functional:** registration, login/logout, marketplace, rentals, lost & found, profile, contact form, admin actions.
+- **Functional:** registration, login and logout, marketplace, rentals, lost & found, profile, contact, admin operations.
 - **Security:** authentication, admin authorization, session validation, SQL injection, password hashing, unauthorized API access.
 
 </details>
 
-## 🗺 Roadmap
+## Coming soon to the board
 
-- [ ] Student-to-student messaging and real-time notifications
-- [ ] Image uploads with cloud storage
-- [ ] Ratings, reviews, and advanced search
-- [ ] Two-factor authentication
-- [ ] PWA support and cloud deployment
+*Planned, not yet built.*
 
-## 👩‍💻 Author
-
-**Prithiga-tech**
-Full Stack Web Development academic project, 2025–2026
+| Next conversations | Richer listings | Stronger foundations |
+|---|---|---|
+| Student messaging | Image upload and cloud storage | Two-factor authentication |
+| Real-time notifications | Ratings and reviews | PWA support |
+| Email notifications | Advanced search and filters | Cloud deployment |
+| Campus location support | | Advanced analytics |
 
 ---
 
 <div align="center">
 
-📚 Developed for educational purposes. Feel free to study and modify it for learning.
+### 📌 Every item has a story. Give it somewhere to be found.
 
-⭐ **If you found this project useful, consider giving it a star!**
+Built by **Prithiga-tech** for Full Stack Development, 2025–2026<br>
+<sub>For educational use. Study it, adapt it, learn from it. A ⭐ is always welcome.</sub>
 
 </div>
