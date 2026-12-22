@@ -1,12 +1,6 @@
--- ============================================================
--- CampusConnect Database Schema
--- ============================================================
 CREATE DATABASE IF NOT EXISTS campusconnect CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE campusconnect;
 
--- ------------------------------------------------------------
--- Users
--- ------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS users (
     id              INT AUTO_INCREMENT PRIMARY KEY,
     full_name       VARCHAR(120)  NOT NULL,
@@ -23,9 +17,6 @@ CREATE TABLE IF NOT EXISTS users (
     updated_at      TIMESTAMP     DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
 
--- ------------------------------------------------------------
--- Marketplace items
--- ------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS marketplace_items (
     id              INT AUTO_INCREMENT PRIMARY KEY,
     user_id         INT NOT NULL,
@@ -41,9 +32,6 @@ CREATE TABLE IF NOT EXISTS marketplace_items (
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
--- ------------------------------------------------------------
--- Rental items
--- ------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS rental_items (
     id              INT AUTO_INCREMENT PRIMARY KEY,
     user_id         INT NOT NULL,
@@ -58,9 +46,6 @@ CREATE TABLE IF NOT EXISTS rental_items (
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
--- ------------------------------------------------------------
--- Rental bookings
--- ------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS rental_bookings (
     id              INT AUTO_INCREMENT PRIMARY KEY,
     rental_item_id  INT NOT NULL,
@@ -74,9 +59,6 @@ CREATE TABLE IF NOT EXISTS rental_bookings (
     FOREIGN KEY (renter_id) REFERENCES users(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
--- ------------------------------------------------------------
--- Lost & Found items
--- ------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS lost_found_items (
     id              INT AUTO_INCREMENT PRIMARY KEY,
     user_id         INT NOT NULL,
@@ -92,9 +74,7 @@ CREATE TABLE IF NOT EXISTS lost_found_items (
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
--- ------------------------------------------------------------
--- Contact messages
--- ------------------------------------------------------------
+
 CREATE TABLE IF NOT EXISTS contact_messages (
     id              INT AUTO_INCREMENT PRIMARY KEY,
     name            VARCHAR(120) NOT NULL,
@@ -104,12 +84,6 @@ CREATE TABLE IF NOT EXISTS contact_messages (
     status          ENUM('New','Read') NOT NULL DEFAULT 'New',
     created_at      TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
-
--- ------------------------------------------------------------
--- Sample seed data (5 rows per table, for demo purposes)
--- All seeded users share the password: Password123
--- (hash below is a real bcrypt hash, so login actually works)
--- ------------------------------------------------------------
 
 INSERT INTO users (id, full_name, email, password_hash, student_id, department, phone, bio, is_admin, status) VALUES
 (1, 'Aarav Sharma',  'aarav.sharma@campus.edu',  '$2b$10$2bPo7dPh59ZKH27GTsEHMOiyrIX3gegcZ1S5z8L/bO5By0zVKpLWm', 'CS2023001', 'Computer Science',        '+1 555 010 1111', 'Third-year CS student, always up for trading textbooks.', 0, 'Active'),
