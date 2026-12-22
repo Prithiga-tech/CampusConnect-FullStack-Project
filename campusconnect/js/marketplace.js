@@ -1,9 +1,3 @@
-/* ============================================================
-   Marketplace page logic
-   Tries the PHP/MySQL API first; falls back to demo data so the
-   page is fully explorable without a live backend.
-   ============================================================ */
-
 const demoMarketplace = [
   { id: 1, title: 'Scientific Calculator (Casio fx-991)', description: 'Barely used, all functions working perfectly. Great for engineering courses.', category: 'Electronics', price: 18, condition_type: 'Like New', image_url: 'https://images.unsplash.com/photo-1587145820266-a5951ee6f620?q=80&w=600&auto=format&fit=crop', seller_name: 'Aarav Sharma', status: 'Available' },
   { id: 2, title: 'Organic Chemistry Textbook Set', description: '3rd edition, includes solutions manual. Some highlighting inside.', category: 'Textbooks', price: 45, condition_type: 'Good', image_url: 'https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?q=80&w=600&auto=format&fit=crop', seller_name: 'Diya Patel', status: 'Available' },
@@ -77,6 +71,7 @@ function renderItems(items) {
     revealObserver.observe(card);
   });
 
+   
   grid.querySelectorAll('.wishlist-btn').forEach(btn => btn.addEventListener('click', (e) => {
     e.stopPropagation();
     const id = btn.dataset.id;
@@ -123,6 +118,7 @@ function contactSeller(name) {
   showToast(`Your message to ${name} has been sent!`, 'success');
 }
 
+
 document.querySelectorAll('.filter-chip').forEach(chip => chip.addEventListener('click', () => {
   document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
   chip.classList.add('active');
@@ -135,6 +131,7 @@ document.getElementById('searchInput').addEventListener('input', (e) => {
   clearTimeout(searchTimeout);
   searchTimeout = setTimeout(() => { currentSearch = e.target.value.trim(); loadMarketplace(); }, 350);
 });
+
 
 document.getElementById('addItemForm').addEventListener('submit', async (e) => {
   e.preventDefault();
