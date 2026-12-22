@@ -85,6 +85,14 @@ flowchart LR
 
 <sub>📌 Snapshot 02</sub>
 
+<img width="1896" height="862" alt="image" src="https://github.com/user-attachments/assets/f160e98b-3fec-4eac-86b7-11c5692d7495" />
+
+<img width="1907" height="866" alt="image" src="https://github.com/user-attachments/assets/c58a3d30-4fff-41e1-8584-ee60f3fb47ec" />
+
+<img width="1891" height="860" alt="image" src="https://github.com/user-attachments/assets/205ef7de-1abf-4a31-9ebd-291cb42bde54" />
+
+<img width="947" height="712" alt="image" src="https://github.com/user-attachments/assets/dadea306-cf87-4030-9c0d-e9ff309432ec" />
+
 </div>
 
 **The look:** glassmorphism and gradients, dark mode, responsive and mobile-friendly layouts, scroll reveals, skeleton loaders, toasts and ripple buttons.
