@@ -1,8 +1,5 @@
 <?php
-/**
- * POST /php/api/login.php
- * Body: email, password, remember (optional bool)
- */
+
 require_once __DIR__ . '/../config.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
