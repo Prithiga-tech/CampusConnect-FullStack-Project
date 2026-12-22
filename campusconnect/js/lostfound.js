@@ -27,6 +27,7 @@ function skeletonCards(n = 6) {
     </div>`).join('');
 }
 
+
 async function loadReports() {
   grid.innerHTML = skeletonCards();
   const params = new URLSearchParams();
