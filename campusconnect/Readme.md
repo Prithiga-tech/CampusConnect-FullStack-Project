@@ -1,65 +1,73 @@
-# CampusConnect — Student Marketplace & Lost & Found Management System
+# CampusConnect
 
-A full-stack student platform built with HTML, CSS, JavaScript, PHP, and MySQL.
+### Full-Stack Student Marketplace & Lost & Found Management System
+
+CampusConnect is a web application designed to connect students through a single platform where they can buy and sell products, rent resources, and report lost or found belongings.
 
 ## Features
-- Home, Registration, Login, Dashboard, Marketplace, Rental Hub, Lost & Found, Profile, Contact, and **Admin Panel** pages
-- Secure PHP backend: password hashing (bcrypt), PDO prepared statements, session-based auth, CRUD APIs, role-based admin checks
-- MySQL schema for users (with `is_admin`/`status`), marketplace items, rental items & bookings, lost & found reports, and contact messages
-- Responsive, animated UI: glassmorphism, gradients, scroll reveals, dark mode, toasts, skeleton loaders, ripple buttons
 
-### Admin Panel (`admin.html`)
-- **Overview** — live counts (users, listings, rentals, open reports, messages) plus recent sign-ups and recent messages
-- **Users** — search, suspend/reactivate accounts, promote/demote admins, delete users
-- **Marketplace / Rental Hub / Lost & Found** — view and remove any listing or report site-wide (moderation)
-- **Messages** — view contact form submissions, mark as read, delete
-- Access is gated server-side by `require_admin()` in every `php/api/admin/*.php` endpoint — visiting `admin.html` without an admin session shows an access-denied screen, not the data
-- Logging in with an admin account (`is_admin = 1`) redirects straight to `admin.html`; a shield icon also appears in the student dashboard nav/sidebar for admin accounts
+- Student registration and secure login.
+- Student dashboard and profile management.
+- Buy and sell items through the marketplace.
+- Browse rental items and manage bookings.
+- Report and search for lost and found items.
+- Admin dashboard for managing users and content.
+- Responsive design with dark mode.
+
+## Technologies Used
+
+- **Frontend:** HTML, CSS, JavaScript
+- **Backend:** PHP
+- **Database:** MySQL
+- **Security:** bcrypt password hashing, PDO prepared statements, and session-based authentication.
 
 ## Project Structure
-```
-campusconnect/
-├── index.html            Home page
-├── register.html         Student registration
-├── login.html             Login
-├── dashboard.html         Student dashboard
-├── marketplace.html       Buy/sell marketplace
-├── rental.html            Rental hub
-├── lostfound.html         Lost & found board
-├── profile.html           User profile
-├── contact.html           Contact + FAQs
-├── admin.html             Admin dashboard (overview, users, moderation, messages)
-├── css/style.css          Shared design system
-├── js/main.js             Shared UI behavior (nav, dark mode, toasts, reveals...)
-├── js/marketplace.js      Marketplace page logic
-├── js/rental.js           Rental hub page logic
-├── js/lostfound.js        Lost & found page logic
-├── js/admin.js            Admin dashboard logic
-├── php/config.php         DB connection + session/helpers (incl. require_admin)
-├── php/api/*.php          register, login, logout, marketplace, rental, lostfound, profile, contact
-├── php/api/admin/*.php    stats, users, messages (admin-only endpoints)
-└── database/schema.sql    MySQL schema + seed data (incl. 1 admin account)
-```
 
-## Local Setup
+- `index.html` – Home page
+- `register.html` and `login.html` – Authentication
+- `dashboard.html` – Student dashboard
+- `marketplace.html` – Buy and sell items
+- `rental.html` – Rental services
+- `lostfound.html` – Lost and found reports
+- `profile.html` – Student profile
+- `contact.html` – Contact page
+- `admin.html` – Admin dashboard
+- `css/` – Stylesheets
+- `js/` – JavaScript functionality
+- `php/` – Backend APIs and configuration
+- `database/` – MySQL database schema
 
-1. **Database** — Import the schema:
+## Installation
+
+1. Clone the repository:
+
    ```bash
-   mysql -u root -p < database/schema.sql
+   git clone YOUR_REPOSITORY_URL
+   cd CampusConnect
    ```
-2. **Configure credentials** — Edit `php/config.php` with your MySQL host/user/password.
-3. **Run a PHP server** from the project root:
+
+2. Import `database/schema.sql` into MySQL.
+
+3. Configure your database credentials in `php/config.php`.
+
+4. Start the PHP server:
+
    ```bash
    php -S localhost:8000
    ```
-4. Open `http://localhost:8000/index.html` in your browser.
 
-> The frontend pages call the PHP APIs at `/php/api/...`. Without a running PHP + MySQL backend, every page still works using built-in demo data so you can explore the UI immediately — actions like listing an item or logging in will show a friendly notice and fall back to local demo behavior.
+5. Open `http://localhost:8000/index.html` in your browser.
 
-## Notes for Demonstrations
-- `schema.sql` now seeds 5 student rows per table plus 1 admin account. All seeded users share the password **Password123**.
-- **Admin login:** `admin@campusconnect.edu` / `Password123` → redirects straight to `admin.html`.
-- **Student login:** e.g. `aarav.sharma@campus.edu` / `Password123` → redirects to `dashboard.html`.
-- All API endpoints return JSON and use prepared statements to prevent SQL injection.
-- Dark mode, wishlist, and cart-style interactions are stored in memory/localStorage only, per the assignment's client-side scope.
-#
+## Demo Login
+
+- **Admin:** admin@campusconnect.edu
+- **Student:** aarav.sharma@campus.edu
+- **Password:** Password123
+
+## Author
+
+Developed as a full-stack web development project.
+
+---
+
+**CampusConnect – Connecting Students, Resources, and Opportunities.**
