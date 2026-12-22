@@ -25,6 +25,7 @@ if (!$user || !password_verify($password, $user['password_hash'])) {
     json_response(false, 'Incorrect email or password.', [], 401);
 }
 
+
 if ($user['status'] === 'Suspended') {
     json_response(false, 'This account has been suspended. Please contact support.', [], 403);
 }
