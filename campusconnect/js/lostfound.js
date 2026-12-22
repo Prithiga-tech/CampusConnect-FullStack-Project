@@ -1,7 +1,3 @@
-/* ============================================================
-   Lost & Found page logic
-   ============================================================ */
-
 const demoLostFound = [
   { id: 1, type: 'Lost', title: 'Blue Hydro Flask Water Bottle', description: 'Navy blue with a campus sticker on the side. Last seen near the library.', category: 'Accessories', location: 'Central Library', date_occurred: '2026-06-28', image_url: 'https://images.unsplash.com/photo-1602143407151-7111542de6e8?q=80&w=600&auto=format&fit=crop', reporter_name: 'Aarav Sharma', status: 'Open' },
   { id: 2, type: 'Found', title: 'Student ID Card', description: 'Found near the cafeteria entrance. Name starts with "R".', category: 'Documents', location: 'Main Cafeteria', date_occurred: '2026-06-30', image_url: 'https://images.unsplash.com/photo-1580519542036-c47de6196ba5?q=80&w=600&auto=format&fit=crop', reporter_name: 'Diya Patel', status: 'Open' },
