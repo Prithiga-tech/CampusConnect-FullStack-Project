@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.svg" width="100%" alt="CampusConnect: the campus noticeboard, rebuilt for the web">
+<img src="assests/banner.svg" width="100%" alt="CampusConnect: the campus noticeboard, rebuilt for the web">
 
 ### A calculator to sell. A camera to borrow. An ID card gone missing.<br>One board for all of it.
 
