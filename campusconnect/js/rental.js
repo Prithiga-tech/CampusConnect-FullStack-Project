@@ -1,7 +1,3 @@
-/* ============================================================
-   Rental Hub page logic
-   ============================================================ */
-
 const demoRentals = [
   { id: 1, title: 'Canon DSLR Camera', description: 'Great for photography projects and events. Comes with extra battery and 32GB card.', category: 'Electronics', rate_per_day: 12, image_url: 'https://images.unsplash.com/photo-1502920917128-1aa500764cbd?q=80&w=600&auto=format&fit=crop', owner_name: 'Diya Patel', availability: 'Available' },
   { id: 2, title: 'Electric Drill Set', description: 'Cordless drill with full bit set. Perfect for dorm projects.', category: 'Tools', rate_per_day: 6, image_url: 'https://images.unsplash.com/photo-1504148455328-c376907d081c?q=80&w=600&auto=format&fit=crop', owner_name: 'Kabir Singh', availability: 'Available' },
@@ -40,6 +36,7 @@ async function loadRentals() {
   currentRentals = (res.success && res.items && res.items.length) ? res.items : filterDemo();
   renderItems(currentRentals);
 }
+
 
 function filterDemo() {
   return demoRentals.filter(item => {
