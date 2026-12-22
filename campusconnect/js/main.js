@@ -1,7 +1,3 @@
-/* ============================================================
-   CampusConnect — Shared JS (runs on every page)
-   ============================================================ */
-
 const CC = {
   apiBase: '/php/api',
 };
@@ -14,6 +10,7 @@ window.addEventListener('load', () => {
   }
   document.body.classList.add('page-enter');
 });
+
 
 /* ---------- Scroll progress + navbar shadow + back to top ---------- */
 const progressBar = document.getElementById('scroll-progress');
