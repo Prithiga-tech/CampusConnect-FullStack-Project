@@ -1,10 +1,3 @@
-/* ============================================================
-   Admin Panel logic
-   Requires an authenticated session with is_admin = true.
-   Falls back to read-only demo data if the PHP/MySQL backend
-   isn't reachable, so the UI can still be explored.
-   ============================================================ */
-
 const demoStats = {
   counts: { users: 5, marketplace: 6, rentals: 6, bookings: 3, lost_found: 6, open_reports: 4, messages: 5, new_messages: 3 },
   recent_users: [
